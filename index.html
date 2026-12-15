@@ -66,7 +66,6 @@
       overflow-x: hidden;
     }
 
-    /* 1. Sticky Header */
     .top-header {
       position: sticky;
       top: 0;
@@ -147,7 +146,6 @@
       transform: translateX(14px);
     }
 
-    /* 2. Top Nav Bar */
     .nav-bar {
       width: 100%;
       background: linear-gradient(90deg, rgba(14, 116, 144, 0.2) 0%, #0f172a 50%, rgba(146, 64, 14, 0.2) 100%);
@@ -183,7 +181,6 @@
       border: 1px solid var(--amber-border);
     }
 
-    /* Main Content */
     .main-wrap {
       width: 100%;
       padding: 12px;
@@ -192,7 +189,6 @@
       gap: 16px;
     }
 
-    /* Builder Banner */
     .builder-banner {
       display: flex;
       align-items: center;
@@ -219,7 +215,6 @@
       flex-shrink: 0;
     }
 
-    /* Sections */
     .sec {
       display: flex;
       flex-direction: column;
@@ -259,7 +254,6 @@
     .badge-amber { background: var(--amber-bg); color: #fcd34d; border-color: var(--amber-border); }
     .badge-slate { background: rgba(100, 116, 139, 0.2); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
 
-    /* Grids */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
@@ -272,7 +266,6 @@
       }
     }
 
-    /* Tier Cards */
     .tier-card {
       background: var(--bg-card);
       border: 2px solid var(--border);
@@ -322,7 +315,6 @@
       line-height: 1.35;
     }
 
-    /* Case Cards */
     .case-card {
       background: var(--bg-card);
       border: 1.5px solid var(--border);
@@ -390,7 +382,6 @@
       color: #94a3b8;
     }
 
-    /* Shop Reference Strip */
     .ref-strip {
       background: var(--bg-card-inner);
       border: 1px dashed var(--border-strong);
@@ -401,7 +392,6 @@
       line-height: 1.4;
     }
 
-    /* Blueprint Box */
     .bp-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -448,7 +438,6 @@
       color: var(--text-dim);
     }
 
-    /* Spec Table */
     .table-wrap {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -493,7 +482,6 @@
       white-space: nowrap;
     }
 
-    /* Sticky Footer */
     .sticky-wrap {
       position: fixed;
       bottom: 0;
@@ -590,7 +578,6 @@
 <body>
   <div class="app-shell">
 
-    <!-- 1. TOP STICKY HEADER -->
     <header class="top-header">
       <div class="header-left">
         <h1 class="header-title">Rob &amp; Kyle PC Build Configurator</h1>
@@ -603,7 +590,6 @@
       </button>
     </header>
 
-    <!-- 2. NAVIGATION BAR -->
     <nav class="nav-bar" aria-label="Comparison Links">
       <a href="./chassis_size_chart.html" class="nav-btn sky">All 10 Cases (3D Scale) &rarr;</a>
       <a href="./box_store_vs_custom_comparison.html" class="nav-btn amber">Vs. $1,500 Box Store &rarr;</a>
@@ -611,13 +597,11 @@
 
     <main class="main-wrap">
 
-      <!-- 3. BUILDER MODE BANNER -->
       <div class="builder-only builder-banner" role="region" aria-label="Builder Mode Status">
         <span><strong>Builder Mode Active:</strong> Showing local listing costs &amp; internal margins.</span>
         <button type="button" class="hide-btn" onclick="window.toggleClientMode()">Hide for Rob</button>
       </div>
 
-      <!-- 4. SECTION 1: SELECT PERFORMANCE TIER -->
       <section class="sec" aria-labelledby="hSec1">
         <div class="sec-head">
           <h2 id="hSec1" class="sec-title">1. Select Performance Tier</h2>
@@ -625,7 +609,6 @@
         </div>
 
         <div class="grid-2">
-          <!-- Tier 1 Card -->
           <div id="cardTier1" role="button" tabindex="0" class="tier-card selected-sky" onclick="window.selectTier('tier1')">
             <div>
               <span class="badge badge-sky">Tier 1 &bull; Best Value</span>
@@ -639,7 +622,6 @@
             </div>
           </div>
 
-          <!-- Tier 2 Card -->
           <div id="cardTier2" role="button" tabindex="0" class="tier-card" onclick="window.selectTier('tier2')">
             <div>
               <span class="badge badge-violet">Tier 2 &bull; SFF Pro</span>
@@ -655,16 +637,13 @@
         </div>
       </section>
 
-      <!-- 5. SECTION 2: CHOOSE LOCAL CASE FOOTPRINT (PRE-RENDERED) -->
       <section class="sec" aria-labelledby="hSec2">
         <div class="sec-head">
           <h2 id="hSec2" class="sec-title">2. Choose Local Case Footprint</h2>
           <span id="caseCountBadge" class="badge badge-slate">5 local ATX / mATX cases</span>
         </div>
 
-        <!-- Tier 1 Local Marketplace Cases (5 cases from screenshots) -->
         <div id="tier1CasesGrid" class="grid-2">
-          <!-- 1. Phanteks XT Pro + Spartan 5 Cooler ($70) - DEFAULT -->
           <div id="case-xtpro" role="button" tabindex="0" class="case-card selected-sky" onclick="window.selectCase('xtpro')">
             <div>
               <div class="case-row">
@@ -681,7 +660,6 @@
             </div>
           </div>
 
-          <!-- 2. Lian Li V100 ATX Mid-Tower + P12 Pro ARGB Fans ($80) -->
           <div id="case-v100" role="button" tabindex="0" class="case-card" onclick="window.selectCase('v100')">
             <div>
               <div class="case-row">
@@ -698,7 +676,6 @@
             </div>
           </div>
 
-          <!-- 3. Rosewill ATX Mid-Tower ($50) -->
           <div id="case-rosewill" role="button" tabindex="0" class="case-card" onclick="window.selectCase('rosewill')">
             <div>
               <div class="case-row">
@@ -711,3 +688,512 @@
             <div class="case-foot">
               <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $50</span>
               <span>Retail: $80</span>
+              <span class="badge badge-slate" style="font-size:9px; padding:2px 6px;">Never Used</span>
+            </div>
+          </div>
+
+          <div id="case-nontech" role="button" tabindex="0" class="case-card" onclick="window.selectCase('nontech')">
+            <div>
+              <div class="case-row">
+                <span class="case-title">&ldquo;Nontech&rdquo; (Montech) mATX</span>
+                <span class="case-vol" style="color:#7dd3fc;">32.5L</span>
+              </div>
+              <div class="case-dims">8.0&quot;W &times; 16.0&quot;D &times; 15.5&quot;H &bull; 61% smaller</div>
+              <div class="case-note">Never used &bull; Tempered glass side + pre-installed fans</div>
+            </div>
+            <div class="case-foot">
+              <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $50</span>
+              <span>Retail: $85</span>
+              <span class="badge badge-slate" style="font-size:9px; padding:2px 6px;">mATX/ITX</span>
+            </div>
+          </div>
+
+          <div id="case-matx3pwm" role="button" tabindex="0" class="case-card" onclick="window.selectCase('matx3pwm')">
+            <div>
+              <div class="case-row">
+                <span class="case-title">Compact mATX + 3 PWM Fans</span>
+                <span class="case-vol" style="color:#7dd3fc;">35.5L</span>
+              </div>
+              <div class="case-dims">10.6&quot;W &times; 13.8&quot;D &times; 14.8&quot;H &bull; 58% smaller</div>
+              <div class="case-note">3 PWM fans + USB Type-C &bull; Short 13.8&quot; front-to-back depth</div>
+            </div>
+            <div class="case-foot">
+              <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $40</span>
+              <span>Retail: $75</span>
+              <span class="badge badge-emerald" style="font-size:9px; padding:2px 6px;">Best Value</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="tier2CasesGrid" class="grid-2 hidden">
+          <div id="case-nr200p" role="button" tabindex="0" class="case-card selected-violet" onclick="window.selectCase('nr200p')">
+            <div>
+              <div class="case-row">
+                <span class="case-title">Cooler Master NR200P Mini-ITX</span>
+                <span class="case-vol" style="color:#c4b5fd;">18.2L</span>
+              </div>
+              <div class="case-dims">7.28&quot;W &times; 14.80&quot;D &times; 11.50&quot;H &bull; 78% smaller</div>
+              <div class="case-note">Charleston &bull; 21 mi &bull; Price drop ($85 &rarr; $80) &bull; SFF classic</div>
+            </div>
+            <div class="case-foot">
+              <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $80</span>
+              <span>Retail: $125</span>
+              <span class="badge badge-violet" style="font-size:9px; padding:2px 6px;">Mini-ITX</span>
+            </div>
+          </div>
+
+          <div id="case-revolt3" role="button" tabindex="0" class="case-card" onclick="window.selectCase('revolt3')">
+            <div>
+              <div class="case-row">
+                <span class="case-title">HYTE Revolt 3 SFF (White)</span>
+                <span class="case-vol" style="color:#c4b5fd;">18.4L</span>
+              </div>
+              <div class="case-dims">7.00&quot;W &times; 9.96&quot;D &times; 16.10&quot;H &bull; 78% smaller</div>
+              <div class="case-note">Ladson &bull; 4 mi &bull; Pop-out carry handle &bull; 7&quot;&times;10&quot; footprint</div>
+            </div>
+            <div class="case-foot">
+              <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $60</span>
+              <span>Retail: $130</span>
+              <span class="badge badge-emerald" style="font-size:9px; padding:2px 6px;">4 mi away</span>
+            </div>
+          </div>
+
+          <div id="case-meshlicious" role="button" tabindex="0" class="case-card" onclick="window.selectCase('meshlicious')">
+            <div>
+              <div class="case-row">
+                <span class="case-title">SSUPD Meshlicious Mini-ITX</span>
+                <span class="case-vol" style="color:#c4b5fd;">14.7L</span>
+              </div>
+              <div class="case-dims">6.55&quot;W &times; 9.65&quot;D &times; 14.17&quot;H &bull; 82% smaller</div>
+              <div class="case-note">Ladson &bull; 4 mi &bull; Full-mesh vertical SFF &bull; Smallest footprint</div>
+            </div>
+            <div class="case-foot">
+              <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $80</span>
+              <span>Retail: $150</span>
+              <span class="badge badge-emerald" style="font-size:9px; padding:2px 6px;">4 mi away</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ref-strip">
+          <strong style="color:#e2e8f0;">Cole&rsquo;s Shop Reference Benchmarks:</strong>
+          &bull; <strong>be quiet! Silent Base 802</strong> (83.7L Full Tower baseline used for &ldquo;% smaller&rdquo; math)
+          &bull; <strong>Thermaltake Core P1 TG</strong> (15.0&quot;&times;15.0&quot;&times;10.0&quot; Tabletop Open-Frame ITX, 36.9L &mdash; viewable in the 10-Case 3D Scale Chart)
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="hSec3">
+        <div class="sec-head">
+          <h2 id="hSec3" class="sec-title">3. Live 3-Axis To-Scale Blueprint</h2>
+          <span class="badge badge-emerald">&#10003; OCULUS RIFT S PCVR READY</span>
+        </div>
+
+        <div class="bp-card">
+          <div id="bpMeta" class="bp-meta">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
+              <strong style="font-size:12.5px; color:#f8fafc;">Phanteks XT Pro + Spartan 5 Cooler <span style="color:#7dd3fc;">(51.8L)</span></strong>
+              <span class="badge badge-emerald">38% smaller than 83.7L full tower</span>
+            </div>
+            <div style="font-size:10.5px; color:#94a3b8; margin-top:3px;">
+              Dimensions: <strong style="color:#e2e8f0;">9.05&quot;W &times; 19.68&quot;D &times; 17.7&quot;H</strong> &bull; Full ATX / mATX
+            </div>
+          </div>
+
+          <div class="svg-box">
+            <svg id="bpSvg" viewBox="0 0 360 124" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="3-axis to-scale chassis blueprint with 10-inch iPad and 7.5-inch banana">
+              <line x1="138" y1="6" x2="138" y2="118" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="252" y1="6" x2="252" y2="118" stroke="#334155" stroke-width="1" stroke-dasharray="3 3" />
+
+              <text x="8" y="14" font-size="7.2" font-weight="800" fill="#94a3b8">1. FRONT (W&times;H)</text>
+              <text x="145" y="14" font-size="7.2" font-weight="800" fill="#94a3b8">2. SIDE DEPTH (D&times;H)</text>
+              <text x="259" y="14" font-size="7.2" font-weight="800" fill="#94a3b8">3. TOP PLAN (W&times;D)</text>
+
+              <line x1="6" y1="95" x2="132" y2="95" stroke="#475569" stroke-width="1.2" />
+              <line x1="144" y1="95" x2="246" y2="95" stroke="#475569" stroke-width="1.2" />
+              <line x1="258" y1="95" x2="354" y2="95" stroke="#475569" stroke-width="1.2" />
+
+              <rect x="12" y="61.7" width="23.1" height="33.3" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+              <rect x="13.8" y="63.7" width="19.5" height="29.3" rx="1" fill="#f1f5f9" />
+              <path d="M 18 83 C 20 85, 25 83.5, 28 78 C 29 76, 28.5 73.5, 27.5 72.2 C 26.8 73.5, 26.5 75.4, 25.2 77.4 C 23.4 80.2, 20.2 81.5, 18 82 Z" fill="#facc15" stroke="#a16207" stroke-width="0.9" />
+              <text x="23.5" y="106" text-anchor="middle" font-size="6.4" font-weight="800" fill="#fde047">10&quot; iPad</text>
+              <text x="23.5" y="115" text-anchor="middle" font-size="6" font-weight="700" fill="#facc15">+Banana</text>
+
+              <g id="bpDynamicGroup">
+                <rect x="93.2" y="34.8" width="30.8" height="60.2" rx="2.5" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.7" />
+                <text x="108.6" y="67.4" text-anchor="middle" font-size="6.8" font-weight="800" fill="#bae6fd">51.8L</text>
+                <text x="108.6" y="106" text-anchor="middle" font-size="6.8" font-weight="800" fill="#bae6fd">9.05&quot;W &times; 17.7&quot;H</text>
+
+                <rect x="161.5" y="34.8" width="66.9" height="60.2" rx="2.5" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.7" />
+                <text x="195.0" y="67.4" text-anchor="middle" font-size="6.8" font-weight="800" fill="#bae6fd">ATX</text>
+                <text x="195.0" y="106" text-anchor="middle" font-size="6.8" font-weight="800" fill="#bae6fd">19.68&quot;D &times; 17.7&quot;H</text>
+
+                <rect x="290.6" y="28.1" width="30.8" height="66.9" rx="2.5" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.7" />
+                <text x="306.0" y="64.0" text-anchor="middle" font-size="6.8" font-weight="800" fill="#bae6fd">TOP</text>
+                <text x="306.0" y="106" text-anchor="middle" font-size="6.8" font-weight="800" fill="#bae6fd">9.05&quot; &times; 19.68&quot;</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="bp-foot">
+            <span>Anchor: <strong style="color:#f8fafc;">10&quot; iPad</strong> (9.8&quot;&times;6.8&quot;) + <strong style="color:#fde047;">7.5&quot; Banana</strong></span>
+            <span>Uniform Scale: <strong style="color:#f8fafc;">3.4px = 1&quot;</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="hSec4">
+        <div class="sec-head">
+          <h2 id="hSec4" class="sec-title">4. Complete Build Spec &amp; Value</h2>
+          <span id="specTierBadge" class="badge badge-sky">Mid-Tier Compact AM4</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-tbl">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th class="builder-only col-r">Builder Cost</th>
+                <th class="col-r">Est. Retail</th>
+              </tr>
+            </thead>
+            <tbody id="specTbody">
+              <tr>
+                <td>
+                  <strong style="font-size:11.5px; color:#f8fafc;">CPU &amp; Cooler</strong>
+                  <div style="font-size:10.5px; color:#94a3b8;">AMD Ryzen 5 5600 + Spartan 5 Tower Cooler (included w/ XT Pro)</div>
+                </td>
+                <td class="builder-only col-r" style="font-size:11.5px; font-weight:700; color:#fcd34d;">$85</td>
+                <td class="col-r" style="font-size:11.5px; font-weight:700; color:#cbd5e1;">$135</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="font-size:11.5px; color:#f8fafc;">Motherboard</strong>
+                  <div style="font-size:10.5px; color:#94a3b8;">B450 / B550 ATX or Micro-ATX Motherboard</div>
+                </td>
+                <td class="builder-only col-r" style="font-size:11.5px; font-weight:700; color:#fcd34d;">$65</td>
+                <td class="col-r" style="font-size:11.5px; font-weight:700; color:#cbd5e1;">$115</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="font-size:11.5px; color:#f8fafc;">Graphics (GPU)</strong>
+                  <div style="font-size:10.5px; color:#94a3b8;">RX 570 8GB or GTX 1660 Super (Oculus Rift S PCVR Ready)</div>
+                </td>
+                <td class="builder-only col-r" style="font-size:11.5px; font-weight:700; color:#fcd34d;">$95</td>
+                <td class="col-r" style="font-size:11.5px; font-weight:700; color:#cbd5e1;">$220</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="font-size:11.5px; color:#f8fafc;">Memory (RAM)</strong>
+                  <div style="font-size:10.5px; color:#94a3b8;">16GB DDR4 Dual-Channel Kit</div>
+                </td>
+                <td class="builder-only col-r" style="font-size:11.5px; font-weight:700; color:#fcd34d;">$35</td>
+                <td class="col-r" style="font-size:11.5px; font-weight:700; color:#cbd5e1;">$65</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="font-size:11.5px; color:#f8fafc;">Storage</strong>
+                  <div style="font-size:10.5px; color:#94a3b8;">1TB PCIe NVMe M.2 SSD (Clean Windows 11)</div>
+                </td>
+                <td class="builder-only col-r" style="font-size:11.5px; font-weight:700; color:#fcd34d;">$55</td>
+                <td class="col-r" style="font-size:11.5px; font-weight:700; color:#cbd5e1;">$88</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="font-size:11.5px; color:#f8fafc;">Chassis (Local Listing)</strong>
+                  <div style="font-size:10.5px; color:#94a3b8;">Phanteks XT Pro + Spartan 5 Cooler (51.8L Full ATX / mATX)</div>
+                </td>
+                <td class="builder-only col-r" style="font-size:11.5px; font-weight:700; color:#fcd34d;">$70</td>
+                <td class="col-r" style="font-size:11.5px; font-weight:700; color:#cbd5e1;">$105</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="font-size:11.5px; color:#f8fafc;">Power Supply &amp; VR IO</strong>
+                  <div style="font-size:10.5px; color:#94a3b8;">650W 80+ PSU + Oculus Rift S Ready Setup</div>
+                </td>
+                <td class="builder-only col-r" style="font-size:11.5px; font-weight:700; color:#fcd34d;">$50</td>
+                <td class="col-r" style="font-size:11.5px; font-weight:700; color:#cbd5e1;">$270+</td>
+              </tr>
+            </tbody>
+            <tfoot id="specTfoot">
+              <tr>
+                <td>
+                  <div style="font-size:12px; color:#f8fafc;">Total Build Package</div>
+                  <div style="font-size:10px; font-weight:500; color:#94a3b8;">Out-the-Door vs. Equivalent Retail</div>
+                </td>
+                <td class="builder-only col-r" style="font-size:12px; color:#fcd34d;">$390 &ndash; $480</td>
+                <td class="col-r">
+                  <div style="font-size:12px; color:#7dd3fc;">Client: $600 &ndash; $850</div>
+                  <div style="font-size:10px; font-weight:600; color:#94a3b8;">Retail: $998 &ndash; $1,248</div>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="sticky-wrap">
+    <footer class="sticky-bar">
+      <div class="sticky-txt">
+        <div id="stickyTop" class="sticky-top">Tier 1 &bull; Phanteks XT Pro + Spartan 5 (51.8L)</div>
+        <div id="stickyBot" class="sticky-bot" style="color:#7dd3fc;">
+          Client: $600 &ndash; $850 <span style="font-size:10.5px; font-weight:600; color:#94a3b8;">(Retail $998 &ndash; $1,248)</span>
+        </div>
+      </div>
+
+      <button type="button" id="copyBtn" class="copy-btn" onclick="window.copySpec()">
+        <span id="copyBtnTxt">Copy Build Spec Summary</span>
+      </button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Build Summary Copied!</div>
+
+  <script>
+    (function () {
+      var CASES = {
+        xtpro: {
+          tier: "tier1", name: "Phanteks XT Pro + Spartan 5 Cooler", shortName: "Phanteks XT Pro + Spartan 5",
+          liters: "51.8L", pct: 38, w: 9.05, d: 19.68, h: 17.7,
+          ff: "Full ATX / mATX", shortFf: "ATX", cost: "$70", retail: "$105"
+        },
+        v100: {
+          tier: "tier1", name: "Lian Li V100 ATX Mid-Tower + P12 Pro ARGB Fans", shortName: "Lian Li V100 ATX + ARGB",
+          liters: "46.2L", pct: 45, w: 9.27, d: 17.32, h: 17.56,
+          ff: "Full ATX / mATX", shortFf: "ATX", cost: "$80", retail: "$135"
+        },
+        rosewill: {
+          tier: "tier1", name: "Rosewill ATX Mid-Tower (Never Used)", shortName: "Rosewill ATX Mid-Tower",
+          liters: "34.5L", pct: 59, w: 7.67, d: 15.5, h: 17.7,
+          ff: "Full ATX / mATX", shortFf: "ATX", cost: "$50", retail: "$80"
+        },
+        nontech: {
+          tier: "tier1", name: '"Nontech" (Montech) mATX Gaming Case (Never Used)', shortName: '"Nontech" (Montech) mATX',
+          liters: "32.5L", pct: 61, w: 8.0, d: 16.0, h: 15.5,
+          ff: "Micro-ATX / ITX", shortFf: "mATX", cost: "$50", retail: "$85"
+        },
+        matx3pwm: {
+          tier: "tier1", name: "Compact Micro-ATX Dual-Chamber Case + 3 PWM Fans", shortName: "Compact mATX + 3 PWM Fans",
+          liters: "35.5L", pct: 58, w: 10.6, d: 13.8, h: 14.8,
+          ff: "Micro-ATX / ITX", shortFf: "mATX", cost: "$40", retail: "$75"
+        },
+        nr200p: {
+          tier: "tier2", name: "Cooler Master NR200P Mini-ITX", shortName: "Cooler Master NR200P",
+          liters: "18.2L", pct: 78, w: 7.28, d: 14.80, h: 11.50,
+          ff: "Mini-ITX", shortFf: "ITX", cost: "$80", retail: "$125"
+        },
+        revolt3: {
+          tier: "tier2", name: "HYTE Revolt 3 SFF (White w/ Handle)", shortName: "HYTE Revolt 3 SFF",
+          liters: "18.4L", pct: 78, w: 7.00, d: 9.96, h: 16.10,
+          ff: "Mini-ITX", shortFf: "ITX", cost: "$60", retail: "$130"
+        },
+        meshlicious: {
+          tier: "tier2", name: "SSUPD Meshlicious Mini-ITX", shortName: "SSUPD Meshlicious",
+          liters: "14.7L", pct: 82, w: 6.55, d: 9.65, h: 14.17,
+          ff: "Mini-ITX", shortFf: "ITX", cost: "$80", retail: "$150"
+        }
+      };
+
+      var TIERS = {
+        tier1: {
+          label: "Mid-Tier Compact AM4",
+          short: "Tier 1",
+          client: "$600 – $850",
+          retail: "$998 – $1,248",
+          builder: "$390 – $480",
+          countText: "5 local ATX / mATX cases",
+          summary: "Ryzen 5 5600 / RX 570 8GB or GTX 1660 Super / 16GB DDR4 / 1TB NVMe / ATX or Micro-ATX",
+          rows: [
+            ["CPU & Cooler", "AMD Ryzen 5 5600 + Tower Cooler", "$85", "$135"],
+            ["Motherboard", "B450 / B550 ATX or Micro-ATX Motherboard", "$65", "$115"],
+            ["Graphics (GPU)", "RX 570 8GB or GTX 1660 Super (Oculus Rift S PCVR Ready)", "$95", "$220"],
+            ["Memory (RAM)", "16GB DDR4 Dual-Channel Kit", "$35", "$65"],
+            ["Storage", "1TB PCIe NVMe M.2 SSD (Clean Windows 11)", "$55", "$88"],
+            ["CASE_SLOT", "", "", ""],
+            ["Power Supply & VR IO", "650W 80+ PSU + Oculus Rift S Ready Setup", "$50", "$270+"]
+          ]
+        },
+        tier2: {
+          label: "Smaller ITX AM5",
+          short: "Tier 2",
+          client: "$1,000 – $1,300",
+          retail: "$1,515 – $1,790",
+          builder: "$720 – $860",
+          countText: "3 local Mini-ITX cases",
+          summary: "Ryzen 5 7600 or 8400F / RTX 2070 Super 8GB / 32GB DDR5 / 1TB PCIe 4.0 NVMe / Mini-ITX",
+          rows: [
+            ["CPU", "AMD Ryzen 5 7600 or 8400F (AM5 Platform)", "$185", "$245"],
+            ["Motherboard", "B650I Mini-ITX Motherboard (DDR5 + Wi-Fi)", "$145", "$210"],
+            ["Graphics (GPU)", "NVIDIA RTX 2070 Super 8GB (Oculus Rift S PCVR Ready)", "$180", "$285"],
+            ["Memory (RAM)", "32GB DDR5 High-Speed Dual-Channel Kit", "$95", "$135"],
+            ["Storage", "1TB PCIe 4.0 NVMe M.2 SSD (Clean Windows 11)", "$75", "$115"],
+            ["CASE_SLOT", "", "", ""],
+            ["Power Supply & VR IO", "SFX / ATX 80+ Gold PSU + Oculus Rift S Ready Setup", "$80", "$375+"]
+          ]
+        }
+      };
+
+      var curTier = "tier1";
+      var curCaseByTier = { tier1: "xtpro", tier2: "nr200p" };
+
+      function updateView() {
+        var t = TIERS[curTier];
+        var c = CASES[curCaseByTier[curTier]];
+        var isT2 = curTier === "tier2";
+        var accent = isT2 ? "#a78bfa" : "#38bdf8";
+        var fill = isT2 ? "rgba(167,139,250,0.22)" : "rgba(56,189,248,0.22)";
+        var txtCol = isT2 ? "#c4b5fd" : "#7dd3fc";
+        var bpTxt = isT2 ? "#ddd6fe" : "#bae6fd";
+
+        document.getElementById("cardTier1").className = "tier-card" + (!isT2 ? " selected-sky" : "");
+        document.getElementById("cardTier2").className = "tier-card" + (isT2 ? " selected-violet" : "");
+
+        var tb = document.getElementById("tierBadge");
+        tb.textContent = isT2 ? "Tier 2 Selected" : "Tier 1 Selected";
+        tb.className = "badge " + (isT2 ? "badge-violet" : "badge-sky");
+
+        document.getElementById("caseCountBadge").textContent = t.countText;
+        document.getElementById("tier1CasesGrid").classList.toggle("hidden", isT2);
+        document.getElementById("tier2CasesGrid").classList.toggle("hidden", !isT2);
+
+        Object.keys(CASES).forEach(function (cid) {
+          var el = document.getElementById("case-" + cid);
+          if (!el) return;
+          var active = cid === curCaseByTier[curTier];
+          el.className = "case-card" + (active ? (isT2 ? " selected-violet" : " selected-sky") : "");
+        });
+
+        document.getElementById("bpMeta").innerHTML =
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">' +
+            '<strong style="font-size:12.5px; color:#f8fafc;">' + c.name + ' <span style="color:' + txtCol + ';">(' + c.liters + ')</span></strong>' +
+            '<span class="badge badge-emerald">' + c.pct + '% smaller than 83.7L full tower</span>' +
+          '</div>' +
+          '<div style="font-size:10.5px; color:#94a3b8; margin-top:3px;">' +
+            'Dimensions: <strong style="color:#e2e8f0;">' + c.w + '&quot;W &times; ' + c.d + '&quot;D &times; ' + c.h + '&quot;H</strong> &bull; ' + c.ff +
+          '</div>';
+
+        var s = 3.4;
+        var gY = 95;
+        var cw = +(c.w * s).toFixed(1);
+        var cd = +(c.d * s).toFixed(1);
+        var ch = +(c.h * s).toFixed(1);
+
+        var z1X = +(126 - cw).toFixed(1);
+        var z1Y = +(gY - ch).toFixed(1);
+        var z1Mid = +(z1X + cw / 2).toFixed(1);
+
+        var z2Mid = 195;
+        var z2X = +(z2Mid - cd / 2).toFixed(1);
+        var z2Y = +(gY - ch).toFixed(1);
+
+        var z3Mid = 306;
+        var z3X = +(z3Mid - cw / 2).toFixed(1);
+        var z3Y = +(gY - cd).toFixed(1);
+
+        document.getElementById("bpDynamicGroup").innerHTML =
+          '<rect x="' + z1X + '" y="' + z1Y + '" width="' + cw + '" height="' + ch + '" rx="2.5" fill="' + fill + '" stroke="' + accent + '" stroke-width="1.7" />' +
+          '<text x="' + z1Mid + '" y="' + (z1Y + ch / 2 + 2.5).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="' + bpTxt + '">' + c.liters + '</text>' +
+          '<text x="' + z1Mid + '" y="106" text-anchor="middle" font-size="6.8" font-weight="800" fill="' + bpTxt + '">' + c.w + '&quot;W &times; ' + c.h + '&quot;H</text>' +
+
+          '<rect x="' + z2X + '" y="' + z2Y + '" width="' + cd + '" height="' + ch + '" rx="2.5" fill="' + fill + '" stroke="' + accent + '" stroke-width="1.7" />' +
+          '<text x="' + z2Mid + '" y="' + (z2Y + ch / 2 + 2.5).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="' + bpTxt + '">' + c.shortFf + '</text>' +
+          '<text x="' + z2Mid + '" y="106" text-anchor="middle" font-size="6.8" font-weight="800" fill="' + bpTxt + '">' + c.d + '&quot;D &times; ' + c.h + '&quot;H</text>' +
+
+          '<rect x="' + z3X + '" y="' + z3Y + '" width="' + cw + '" height="' + cd + '" rx="2.5" fill="' + fill + '" stroke="' + accent + '" stroke-width="1.7" />' +
+          '<text x="' + z3Mid + '" y="' + (z3Y + cd / 2 + 2.5).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="' + bpTxt + '">TOP</text>' +
+          '<text x="' + z3Mid + '" y="106" text-anchor="middle" font-size="6.8" font-weight="800" fill="' + bpTxt + '">' + c.w + '&quot; &times; ' + c.d + '&quot;</text>';
+
+        var sb = document.getElementById("specTierBadge");
+        sb.textContent = t.label;
+        sb.className = "badge " + (isT2 ? "badge-violet" : "badge-sky");
+
+        var tbodyHtml = "";
+        t.rows.forEach(function (r) {
+          var cat = r[0] === "CASE_SLOT" ? "Chassis (Local Listing)" : r[0];
+          var det = r[0] === "CASE_SLOT" ? (c.name + " (" + c.liters + " " + c.ff + ")") : r[1];
+          var bCost = r[0] === "CASE_SLOT" ? c.cost : r[2];
+          var rVal = r[0] === "CASE_SLOT" ? c.retail : r[3];
+
+          tbodyHtml +=
+            "<tr>" +
+              '<td><strong style="font-size:11.5px; color:#f8fafc;">' + cat + '</strong><div style="font-size:10.5px; color:#94a3b8;">' + det + "</div></td>" +
+              '<td class="builder-only col-r" style="font-size:11.5px; font-weight:700; color:#fcd34d;">' + bCost + "</td>" +
+              '<td class="col-r" style="font-size:11.5px; font-weight:700; color:#cbd5e1;">' + rVal + "</td>" +
+            "</tr>";
+        });
+        document.getElementById("specTbody").innerHTML = tbodyHtml;
+
+        document.getElementById("specTfoot").innerHTML =
+          "<tr>" +
+            '<td><div style="font-size:12px; color:#f8fafc;">Total Build Package</div><div style="font-size:10px; font-weight:500; color:#94a3b8;">Out-the-Door vs. Equivalent Retail</div></td>' +
+            '<td class="builder-only col-r" style="font-size:12px; color:#fcd34d;">' + t.builder + "</td>" +
+            '<td class="col-r"><div style="font-size:12px; color:' + txtCol + ';">Client: ' + t.client + '</div><div style="font-size:10px; font-weight:600; color:#94a3b8;">Retail: ' + t.retail + "</div></td>" +
+          "</tr>";
+
+        document.getElementById("stickyTop").textContent = t.short + " • " + c.shortName + " (" + c.liters + ")";
+        var sBot = document.getElementById("stickyBot");
+        sBot.style.color = txtCol;
+        sBot.innerHTML = "Client: " + t.client + ' <span style="font-size:10.5px; font-weight:600; color:#94a3b8;">(Retail ' + t.retail + ")</span>";
+      }
+
+      window.selectTier = function (tierId) {
+        curTier = tierId;
+        updateView();
+      };
+
+      window.selectCase = function (caseId) {
+        curCaseByTier[curTier] = caseId;
+        updateView();
+      };
+
+      window.toggleClientMode = function () {
+        var on = document.body.classList.toggle("client-mode");
+        var btn = document.getElementById("clientToggleBtn");
+        btn.setAttribute("aria-pressed", String(on));
+        document.getElementById("clientToggleLbl").textContent = on ? "Client View: ON" : "Client View";
+      };
+
+      window.copySpec = function () {
+        var t = TIERS[curTier];
+        var c = CASES[curCaseByTier[curTier]];
+        var msg = [
+          "ROB & KYLE — PC BUILD SPEC SUMMARY",
+          "• Tier: " + t.label,
+          "• Client Estimate: " + t.client + " (Est. Retail Value: " + t.retail + ")",
+          "• Core Specs: " + t.summary,
+          "• Selected Local Case: " + c.name + " (" + c.liters + " • " + c.w + '"W × ' + c.d + '"D × ' + c.h + '"H — ' + c.pct + "% smaller than 83.7L full tower)",
+          "• VR Ready: Oculus Rift S PCVR Ready",
+          "• Configurator: https://coleflodin.github.io/Rob-and-Kyle-PC-build/"
+        ].join("\n");
+
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = msg;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {}
+
+        var btn = document.getElementById("copyBtn");
+        var txt = document.getElementById("copyBtnTxt");
+        var toast = document.getElementById("toast");
+        btn.classList.add("copied");
+        txt.textContent = "Copied!";
+        toast.classList.add("show");
+        clearTimeout(window.__t);
+        window.__t = setTimeout(function () {
+          btn.classList.remove("copied");
+          txt.textContent = "Copy Build Spec Summary";
+          toast.classList.remove("show");
+        }, 2000);
+      };
+    })();
+  </script>
+</body>
+</html>

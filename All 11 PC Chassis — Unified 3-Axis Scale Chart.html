@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All 11 PC Chassis — Unified 3-Axis Scale Chart</title>
+  <style>
+    /* =====================================================================
+       DARK INDUSTRIAL SLATE DESIGN TOKENS (100% CLIENT-FACING, PORTRAIT SAFE)
+       ===================================================================== */
+    :root {
+      --bg-page: #0d1117;
+      --bg-shell: #0d1117;
+      --bg-card: #161b22;
+      --bg-elevated: #1c222b;
+      --border-subtle: #30363d;
+      --border-strong: #484f58;
+      --text-primary: #f0f6fc;
+      --text-secondary: #8b949e;
+      --text-muted: #6e7681;
+
+      --accent-mid: #58a6ff;
+      --accent-mid-bg: rgba(88, 166, 255, 0.14);
+      --accent-mid-border: rgba(88, 166, 255, 0.48);
+
+      --accent-itx: #a371f7;
+      --accent-itx-bg: rgba(163, 113, 247, 0.15);
+      --accent-itx-border: rgba(163, 113, 247, 0.5);
+
+      --accent-ref: #f0883e;
+      --accent-ref-bg: rgba(240, 136, 62, 0.14);
+      --accent-ref-border: rgba(240, 136, 62, 0.48);
+
+      --accent-good: #3fb950;
+      --accent-good-bg: rgba(63, 185, 80, 0.15);
+      --accent-good-border: rgba(63, 185, 80, 0.45);
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-shell);
+      border-left: 1px solid rgba(48, 54, 61, 0.7);
+      border-right: 1px solid rgba(48, 54, 61, 0.7);
+      padding-bottom: 108px;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Navigation Strip */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      max-width: 100%;
+      background: rgba(13, 17, 23, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .nav-pill:active {
+      transform: scale(0.97);
+    }
+
+    .nav-pill.config {
+      color: var(--accent-mid);
+      background: var(--accent-mid-bg);
+      border: 1px solid var(--accent-mid-border);
+    }
+
+    .nav-pill.compare {
+      color: var(--accent-ref);
+      background: var(--accent-ref-bg);
+      border: 1px solid var(--accent-ref-border);
+    }
+
+    .header-center {
+      flex: 1 1 110px;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .header-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Main Content Flow */
+    .main-body {
+      width: 100%;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Intro Context Banner */
+    .intro-card {
+      background: linear-gradient(155deg, #161b22 0%, #10151c 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+    }
+
+    .eyebrow {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-good);
+      margin-bottom: 3px;
+    }
+
+    .intro-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .intro-copy {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+    }
+
+    /* Legend Bar */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      background: #161b22;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2.5px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Panorama Stage Card */
+    .panorama-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 11px;
+    }
+
+    .panorama-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .panorama-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .axis-toggle {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #0d1117;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 2.5px;
+      gap: 2px;
+    }
+
+    .axis-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pill-mid {
+      background: var(--accent-mid-bg);
+      color: var(--accent-mid);
+      border: 1px solid var(--accent-mid-border);
+    }
+
+    .pill-itx {
+      background: var(--accent-itx-bg);
+      color: var(--accent-itx);
+      border: 1px solid var(--accent-itx-border);
+    }
+
+    .pill-ref {
+      background: var(--accent-ref-bg);
+      color: var(--accent-ref);
+      border: 1px solid var(--accent-ref-border);
+    }
+
+    .pill-inhand {
+      background: var(--accent-good-bg);
+      color: var(--accent-good);
+      border: 1px solid var(--accent-good-border);
+    }
+
+    .pill-fb {
+      background: rgba(139, 148, 158, 0.16);
+      color: #c9d1d9;
+      border: 1px solid rgba(139, 148, 158, 0.35);
+    }
+
+    .card-footer-note {
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10.5px;
+      color: #c9d1d9;
+    }
+
+    /* Bottom Bracket Comparison Summary Card */
+    .bracket-summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 420px) {
+      .bracket-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .bracket-box {
+      background: #0d1117;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .bracket-box.mid {
+      border-color: var(--accent-mid-border);
+      background: linear-gradient(180deg, rgba(88, 166, 255, 0.09) 0%, #0d1117 100%);
+    }
+
+    .bracket-box.itx {
+      border-color: var(--accent-itx-border);
+      background: linear-gradient(180deg, rgba(163, 113, 247, 0.1) 0%, #0d1117 100%);
+    }
+
+    .bracket-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .bracket-price {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .bracket-detail {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    .vr-strip {
+      background: var(--accent-good-bg);
+      border: 1px solid var(--accent-good-border);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      font-size: 11px;
+      color: #d2fedb;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .sticky-footer-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .sticky-footer {
+      width: 100%;
+      max-width: 520px;
+      pointer-events: auto;
+      background: rgba(13, 17, 23, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.55);
+      padding: 9px 10px 11px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .footer-btn {
+      flex: 1 1 0;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 10px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.16s ease;
+    }
+
+    .footer-btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: #0d1117;
+    }
+
+    .btn-primary.copied {
+      background: var(--accent-good);
+      color: #04210d;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--accent-mid);
+      border: 1px solid var(--accent-mid-border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--accent-good);
+      color: #04210d;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- STICKY TOP NAVIGATION STRIP -->
+    <header class="top-header">
+      <a href="./index.html" class="nav-pill config">&larr; Build Configurator</a>
+      <div class="header-center">
+        <div class="header-title">11-Chassis Size Chart</div>
+        <div class="header-sub">Unified 3-Axis Scale</div>
+      </div>
+      <a href="./box_store_vs_custom_comparison.html" class="nav-pill compare">Vs. $1,500 Box Store &rarr;</a>
+    </header>
+
+    <main class="main-body">
+      <!-- CONTEXT BANNER -->
+      <section class="intro-card" aria-label="Scale Chart Overview">
+        <div class="eyebrow">Rob &amp; Kyle Build &bull; True Proportional Blueprints</div>
+        <h1 class="intro-title">Full 11-Case Panorama + All 3 Angles in One Scroll</h1>
+        <p class="intro-copy">
+          Compare every chassis side-by-side at uniform scale against a <strong>10&quot; iPad (9.8&quot; &times; 7.0&quot;)</strong>, a <strong>7.5&quot; Banana</strong>, and Cole&rsquo;s <strong>83.7L</strong> full tower—then scroll down to inspect <strong>Front</strong>, <strong>Side Depth</strong>, and <strong>Top Footprint</strong> simultaneously on every option.
+        </p>
+      </section>
+
+      <!-- COLOR LEGEND -->
+      <div class="legend-bar" aria-label="Tier Color Key">
+        <span class="legend-item"><span class="swatch" style="background:#ffffff;"></span>10&quot; iPad + Banana</span>
+        <span class="legend-item"><span class="swatch" style="background:#f0883e;"></span>Reference / Box Store</span>
+        <span class="legend-item"><span class="swatch" style="background:#58a6ff;"></span>Tier 1: Mid-Tier AM4</span>
+        <span class="legend-item"><span class="swatch" style="background:#a371f7;"></span>Tier 2: Smaller ITX AM5</span>
+      </div>
+
+      <!-- ALL-IN-ONE UNIFORM-SCALE LINEUP PANORAMA -->
+      <section class="panorama-card" aria-label="All 11 Cases Uniform Scale Lineup">
+        <div class="panorama-head">
+          <span class="panorama-title">All-In-One Lineup Panorama</span>
+          <div class="axis-toggle" role="group" aria-label="Panorama Elevation Axis">
+            <button type="button" id="panFrontBtn" class="axis-btn active" onclick="setPanoramaAxis('front')">
+              Front (W&times;H)
+            </button>
+            <button type="button" id="panSideBtn" class="axis-btn" onclick="setPanoramaAxis('side')">
+              Side (D&times;H)
+            </button>
+            <button type="button" id="panTopBtn" class="axis-btn" onclick="setPanoramaAxis('top')">
+              Top (W&times;D)
+            </button>
+            <button type="button" id="panAllBtn" class="axis-btn" onclick="setPanoramaAxis('all')">
+              All 3 Views
+            </button>
+          </div>
+        </div>
+
+        <div class="svg-frame">
+          <svg id="panoramaSvg" width="100%" viewBox="0 0 380 120" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Uniform scale lineup of 10-inch iPad with banana and all 11 PC chassis"></svg>
+        </div>
+
+        <div style="margin-top:7px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; font-size:10px; color:var(--text-secondary);">
+          <span>Ranked #1 Largest (83.7L) &rarr; #11 Smallest (14.7L)</span>
+          <span id="panScaleLabel" style="font-weight:700; color:var(--text-primary);">Front Width &times; Height</span>
+        </div>
+
+        <div id="panKeyStrip" style="margin-top:7px; padding-top:7px; border-top:1px dashed rgba(72, 79, 88, 0.65); display:flex; flex-wrap:wrap; gap:4px 8px; font-size:9.5px; line-height:1.35; color:var(--text-secondary);"></div>
+      </section>
+
+      <!-- INSTANT FILTER PILLS -->
+      <nav class="filter-strip" role="group" aria-label="Filter Chassis Cards">
+        <button type="button" id="fltAll" class="filter-pill active-all" onclick="setFilter('all')">
+          All 11 Cases
+        </button>
+        <button type="button" id="fltMid" class="filter-pill" onclick="setFilter('mid')">
+          Mid-Tier AM4 ($600–$850)
+        </button>
+        <button type="button" id="fltItx" class="filter-pill" onclick="setFilter('itx')">
+          Smaller ITX AM5 ($1,000–$1,300)
+        </button>
+        <button type="button" id="fltRef" class="filter-pill" onclick="setFilter('ref')">
+          Reference
+        </button>
+      </nav>
+
+      <!-- ALL-THREE-AXES-AT-ONCE BLUEPRINT CARDS -->
+      <section aria-label="3-Axis Chassis Cards">
+        <div class="stack-header">
+          <h2 class="stack-title">Simultaneous 3-Axis Blueprints (Front &bull; Side &bull; Top)</h2>
+          <span id="visibleCountLabel" class="stack-count">Showing 11 of 11</span>
+        </div>
+        <div id="cardsContainer" class="cards-stack" style="margin-top:8px;"></div>
+      </section>
+
+      <!-- CLIENT-FACING TWO-BRACKET & VR SUMMARY CARD -->
+      <section class="bracket-summary-card" aria-label="Two Build Brackets Summary">
+        <div>
+          <div class="eyebrow">Two Custom Build Paths &bull; Zero Hidden Fees</div>
+          <h2 style="font-size:14px; font-weight:800; color:var(--text-primary);">Mid-Tier Compact AM4 vs. Smaller ITX AM5</h2>
+        </div>
+
+        <div class="bracket-grid">
+          <div class="bracket-box mid">
+            <span class="status-pill pill-mid">Tier 1 &bull; Best Value</span>
+            <div class="bracket-name">Mid-Tier Compact AM4</div>
+            <div class="bracket-price" style="color:var(--accent-mid);">$600–$850 Out the Door</div>
+            <div class="bracket-detail">
+              <strong>Cases:</strong> Rosewill RWGC1 (41.2L), Cooler Master Elite 301 Lite (34.1L), Montech mATX Mesh (32.5L), Fractal Pop Mini Air (31.8L), or Lian Li DAN A3 (26.3L).<br />
+              <strong>Hardware:</strong> Ryzen 5 3600 + <strong>RTX 2070 Super 8GB</strong> + 16GB/32GB DDR4 + 500GB–1TB NVMe.
+            </div>
+          </div>
+
+          <div class="bracket-box itx">
+            <span class="status-pill pill-itx">Tier 2 &bull; SFF Pro</span>
+            <div class="bracket-name">Smaller ITX AM5</div>
+            <div class="bracket-price" style="color:var(--accent-itx);">$1,000–$1,300 Out the Door</div>
+            <div class="bracket-detail">
+              <strong>Cases:</strong> Thermaltake Core P1 TG Horizontal Cube (36.9L), NR200P (18.3L), HYTE Revolt 3 Handle (18.4L), or SSUPD Meshlicious (14.7L).<br />
+              <strong>Hardware:</strong> AM5 Ryzen 5 9600X + B650I ITX + <strong>RTX 2070 Super 8GB</strong> + 32GB DDR5 + 1TB NVMe.
+            </div>
+          </div>
+        </div>
+
+        <div class="vr-strip">
+          <strong>Oculus Rift S PCVR Ready on Both Tiers:</strong> Both builds pair the <strong>RTX 2070 Super 8GB</strong> with direct GPU DisplayPort + high-speed rear USB 3.0 ports so the Oculus Rift S plugs right in with zero adapters.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- STICKY BOTTOM BAR -->
+  <footer class="sticky-footer-wrap">
+    <div class="sticky-footer">
+      <a href="./index.html" class="footer-btn btn-secondary">
+        &larr; Pick Case in Configurator
+      </a>
+      <button type="button" id="copyBtn" class="footer-btn btn-primary" onclick="copySizeChartSummary()">
+        <span id="copyBtnText">Copy Size Chart Summary</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Size Chart Summary Copied!</div>
+
+  <script>
+    // =========================================================================
+    // EXACT 11-CASE DATASET & SCALE ANCHORS (100% CLIENT-FACING)
+    // =========================================================================
+    const IPAD_ANCHOR = {
+      name: '10" iPad',
+      w: 7.0,
+      h: 9.8,
+      d: 0.3
+    };
+
+    const BANANA_ANCHOR = {
+      name: 'Banana',
+      len: 7.5,
+      thick: 1.5
+    };
+
+    const CHASSIS_LIST = [
+      {
+        rank: 1,
+        id: 'coles-802',
+        shortCode: 'Cole 802',
+        name: "Cole's PC — be quiet! Silent Base 802",
+        liters: 83.7,
+        w: 9.6,
+        h: 21.8,
+        d: 21.2,
+        category: 'ref',
+        tierLabel: 'Reference Tower (ATX / E-ATX)',
+        tagText: 'REFERENCE BENCHMARK',
+        tagClass: 'pill-ref',
+        note: 'Full-tower size benchmark — every option below is 41% to 82% smaller.'
+      },
+      {
+        rank: 2,
+        id: 'box-store-atx',
+        shortCode: 'Box Store',
+        name: 'Typical $1,500 Box Store Prebuilt',
+        liters: 49.5,
+        litersDisplay: '~49.5L',
+        w: 8.5,
+        h: 18.8,
+        d: 19.0,
+        category: 'ref',
+        tierLabel: 'Retail Mid-Tower (ATX / mATX)',
+        tagText: 'BOX STORE AVG',
+        tagClass: 'pill-ref',
+        note: 'Bulky tempered-glass retail prebuilt (~$1,605 OTD w/ SC tax) — heavy desk footprint.'
+      },
+      {
+        rank: 3,
+        id: 'rosewill-rwgc1',
+        shortCode: 'RWGC1',
+        name: 'Rosewill RWGC1 ATX/mATX',
+        liters: 41.2,
+        w: 8.1,
+        h: 17.7,
+        d: 17.6,
+        category: 'mid',
+        tierLabel: 'Tier 1: Mid-Tier AM4 (mATX / ATX)',
+        tagText: 'FB MARKET UNCONTACTED',
+        tagClass: 'pill-fb',
+        note: 'Standard compact mid-tower — 51% smaller volume than Cole’s full tower.'
+      },
+      {
+        rank: 4,
+        id: 'tt-core-p1',
+        shortCode: 'Core P1',
+        name: 'Thermaltake Core P1 TG (Horizontal Open)',
+        liters: 36.9,
+        w: 15.0,
+        h: 10.0,
+        d: 15.0,
+        category: 'itx',
+        tierLabel: 'Tier 2: Smaller ITX AM5 (Mini-ITX Open Cube)',
+        tagText: 'IN HAND',
+        tagClass: 'pill-inhand',
+        note: 'Low-profile 10.0"H horizontal open-glass cube • Mini-ITX showcase stance.'
+      },
+      {
+        rank: 5,
+        id: 'cm-elite-301',
+        shortCode: 'Elite 301',
+        name: 'Cooler Master Elite 301 Lite',
+        liters: 34.1,
+        w: 8.0,
+        h: 15.4,
+        d: 16.9,
+        category: 'mid',
+        tierLabel: 'Tier 1: Mid-Tier AM4 (Micro-ATX Mesh)',
+        tagText: 'FB MARKET UNCONTACTED',
+        tagClass: 'pill-fb',
+        note: 'High-airflow mesh front mATX + tempered glass side + USB-C • 59% smaller.'
+      },
+      {
+        rank: 6,
+        id: 'montech-matx',
+        shortCode: 'Montech',
+        name: 'Montech Micro-ATX Mesh',
+        liters: 32.5,
+        w: 8.3,
+        h: 15.7,
+        d: 15.2,
+        category: 'mid',
+        tierLabel: 'Tier 1: Mid-Tier AM4 (Micro-ATX Compact)',
+        tagText: 'FB MARKET UNCONTACTED',
+        tagClass: 'pill-fb',
+        note: 'Short 15.2" depth fits easily on standard student desks • 61% smaller.'
+      },
+      {
+        rank: 7,
+        id: 'fractal-pop-mini',
+        shortCode: 'Pop Mini',
+        name: 'Fractal Design Pop Mini Air',
+        liters: 31.8,
+        w: 8.5,
+        h: 15.5,
+        d: 17.0,
+        category: 'mid',
+        tierLabel: 'Tier 1: Mid-Tier AM4 (Micro-ATX Airflow)',
+        tagText: 'COMPACT mATX OPTION',
+        tagClass: 'pill-mid',
+        note: 'Honeycomb mesh front mATX with integrated RGB fans & clean cable routing.'
+      },
+      {
+        rank: 8,
+        id: 'lian-li-a3',
+        shortCode: 'DAN A3',
+        name: 'Lian Li DAN A3-mATX',
+        liters: 26.3,
+        w: 7.6,
+        h: 12.1,
+        d: 17.4,
+        category: 'crossover',
+        tierLabel: 'Tier 1 / Tier 2 Crossover (mATX / ITX Low-Profile)',
+        tagText: 'ULTRA-SLIM mATX',
+        tagClass: 'pill-mid',
+        note: 'Only 12.1" tall & 7.6" wide — bridges mATX value with true SFF proportions (69% smaller).'
+      },
+      {
+        rank: 9,
+        id: 'cm-nr200p',
+        shortCode: 'NR200P',
+        name: 'Cooler Master NR200P',
+        liters: 18.3,
+        w: 7.3,
+        h: 11.5,
+        d: 14.8,
+        category: 'itx',
+        tierLabel: 'Tier 2: Smaller ITX AM5 (Mini-ITX Classic)',
+        tagText: 'SFF BENCHMARK',
+        tagClass: 'pill-itx',
+        note: 'Classic 18.3L Mini-ITX powerhouse — 78% smaller than Cole’s PC.'
+      },
+      {
+        rank: 10,
+        id: 'hyte-revolt-3',
+        shortCode: 'Revolt 3',
+        name: 'HYTE Revolt 3',
+        liters: 18.4,
+        w: 7.0,
+        h: 16.1,
+        d: 10.0,
+        category: 'itx',
+        tierLabel: 'Tier 2: Smaller ITX AM5 (Mini-ITX w/ Carry Handle)',
+        tagText: 'PORTABLE TOWER',
+        tagClass: 'pill-itx',
+        note: 'Tiny 7.0" × 10.0" desk footprint (same width as a 10" iPad) + pop-out handle.'
+      },
+      {
+        rank: 11,
+        id: 'ssupd-meshlicious',
+        shortCode: 'Meshlicious',
+        name: 'SSUPD Meshlicious',
+        liters: 14.7,
+        w: 6.5,
+        h: 14.2,
+        d: 9.6,
+        category: 'itx',
+        tierLabel: 'Tier 2: Smaller ITX AM5 (Mini-ITX Ultra-Compact)',
+        tagText: 'SMALLEST FOOTPRINT',
+        tagClass: 'pill-itx',
+        note: '82% smaller than Cole’s PC — narrow 6.5" × 9.6" footprint fits in a backpack.'
+      }
+    ];
+
+    const state = {
+      panoramaAxis: 'front', // 'front' | 'side' | 'top' | 'all'
+      filter: 'all'          // 'all' | 'mid' | 'itx' | 'ref'
+    };
+
+    // =========================================================================
+    // COLOR & FILTER HELPERS
+    // =========================================================================
+    function getPalette(category) {
+      if (category === 'mid') {
+        return {
+          cardClass: 'tier-mid',
+          stroke: '#58a6ff',
+          fill: 'rgba(88, 166, 255, 0.22)',
+          text: '#a5d6ff'
+        };
+      }
+      if (category === 'itx') {
+        return {
+          cardClass: 'tier-itx',
+          stroke: '#a371f7',
+          fill: 'rgba(163, 113, 247, 0.23)',
+          text: '#d2a8ff'
+        };
+      }
+      if (category === 'crossover') {
+        return {
+          cardClass: 'tier-mid',
+          stroke: '#3fb950',
+          fill: 'rgba(63, 185, 80, 0.22)',
+          text: '#7ee787'
+        };
+      }
+      return {
+        cardClass: 'tier-ref',
+        stroke: '#f0883e',
+        fill: 'rgba(240, 136, 62, 0.20)',
+        text: '#ffa657'
+      };
+    }
+
+    function matchesFilter(item) {
+      if (state.filter === 'all') return true;
+      if (state.filter === 'mid') return item.category === 'mid' || item.category === 'crossover';
+      if (state.filter === 'itx') return item.category === 'itx' || item.category === 'crossover';
+      if (state.filter === 'ref') return item.category === 'ref';
+      return true;
+    }
+
+    function pctSmaller(liters) {
+      return Math.round((1 - liters / 83.7) * 100);
+    }
+
+    // =========================================================================
+    // SVG HELPER: 10" IPAD + 7.5" BANANA SILHOUETTE AT UNIFORM SCALE
+    // =========================================================================
+    function renderIpadAndBananaSvg(x, groundY, s, showLabel) {
+      const iw = +(IPAD_ANCHOR.w * s).toFixed(1);
+      const ih = +(IPAD_ANCHOR.h * s).toFixed(1);
+      const iy = +(groundY - ih).toFixed(1);
+      const cx = +(x + iw / 2).toFixed(1);
+
+      // Proportional 7.5" x 1.5" banana curve overlaid cleanly on the white iPad screen
+      const bScale = s / 3.15;
+      const bx = cx;
+      const by = +(iy + ih * 0.56).toFixed(1);
+
+      return `
+        <g>
+          <rect x="${x.toFixed(1)}" y="${iy}" width="${iw}" height="${ih}" rx="2" fill="#ffffff" stroke="#c9d1d9" stroke-width="1" />
+          <rect x="${(x + 1.5).toFixed(1)}" y="${(iy + 2).toFixed(1)}" width="${(iw - 3).toFixed(1)}" height="${(ih - 4).toFixed(1)}" rx="1" fill="#f0f6fc" />
+          <g transform="translate(${bx}, ${by}) scale(${bScale.toFixed(2)})">
+            <path d="M -5.8 5.2 C -3.0 8.0, 3.8 6.2, 6.8 -0.8 C 7.8 -3.4, 7.2 -6.0, 6.1 -7.4 C 5.2 -6.0, 4.9 -3.8, 3.3 -1.2 C 1.1 2.4, -2.8 3.9, -5.8 4.4 Z" fill="#facc15" stroke="#a16207" stroke-width="0.9" />
+            <circle cx="6.3" cy="-7.6" r="0.85" fill="#78350f" />
+          </g>
+          ${showLabel ? `<text x="${cx}" y="${groundY + 10}" text-anchor="middle" font-size="6.4" font-weight="800" fill="#fde047">iPad+Banana</text>` : ''}
+        </g>
+      `;
+    }
+
+    // =========================================================================
+    // 1. ALL-IN-ONE PANORAMA SVG RENDERER (UNIFORM SCALE ACROSS ALL 11 CASES)
+    // =========================================================================
+    function renderPanoramaRow(opts) {
+      const {
+        axisMode,      // 'front' | 'side' | 'top'
+        titleText,
+        groundY,
+        topAlignY,
+        s,
+        showTopVol,
+        showRankLabel,
+        alignedSlots   // optional array of { x, slotW } so Front, Side & Top align column-by-column
+      } = opts;
+
+      const isTop = axisMode === 'top';
+      const wKey = axisMode === 'side' ? 'd' : 'w';
+      const hKey = isTop ? 'd' : 'h';
+
+      const gap = 2.6;
+      const sidePad = 8;
+      let curX = sidePad;
+      let shapes = '';
+      let dividerXs = [];
+
+      // iPad + Banana Anchor on far left (or Top-Down iPad footprint in Top View)
+      const ipadW = +(IPAD_ANCHOR.w * s).toFixed(1);
+      const ipadH = +(IPAD_ANCHOR.h * s).toFixed(1);
+      const ipadSlot = alignedSlots ? alignedSlots[0] : null;
+      const ipadDrawX = ipadSlot ? +(ipadSlot.x + (ipadSlot.slotW - ipadW) / 2).toFixed(1) : curX;
+      const ipadY = isTop ? topAlignY : +(groundY - ipadH).toFixed(1);
+      const ipadMid = +(ipadDrawX + ipadW / 2).toFixed(1);
+
+      if (isTop) {
+        shapes += `
+          <g>
+            <rect x="${ipadDrawX.toFixed(1)}" y="${ipadY}" width="${ipadW}" height="${ipadH}" rx="2" fill="#ffffff" stroke="#c9d1d9" stroke-width="1" />
+            <rect x="${(ipadDrawX + 1.5).toFixed(1)}" y="${(ipadY + 1.5).toFixed(1)}" width="${(ipadW - 3).toFixed(1)}" height="${(ipadH - 3).toFixed(1)}" rx="1" fill="#f0f6fc" />
+            <text x="${ipadMid}" y="${(ipadY + ipadH + 8.5).toFixed(1)}" text-anchor="middle" font-size="6.0" font-weight="800" fill="#fde047">iPad</text>
+          </g>
+        `;
+      } else {
+        shapes += `
+          <g>
+            ${renderIpadAndBananaSvg(ipadDrawX, groundY, s, false)}
+            ${showTopVol ? `<text x="${ipadMid}" y="${(ipadY - 3.5).toFixed(1)}" text-anchor="middle" font-size="6.0" font-weight="800" fill="#fde047">10&quot; iPad</text>` : ''}
+            ${showRankLabel ? `<text x="${ipadMid}" y="${groundY + 10}" text-anchor="middle" font-size="6.0" font-weight="700" fill="#fde047">Scale</text>` : ''}
+          </g>
+        `;
+      }
+      dividerXs.push(ipadSlot ? +(ipadSlot.x + ipadSlot.slotW + gap / 2).toFixed(1) : +(curX + ipadW + gap / 2).toFixed(1));
+      curX += ipadW + gap;
+
+      // All 11 Cases #1 -> #11
+      CHASSIS_LIST.forEach((c, idx) => {
+        const pal = getPalette(c.category);
+        const active = matchesFilter(c);
+        const opacity = active ? '1' : '0.24';
+        const pw = +(c[wKey] * s).toFixed(1);
+        const ph = +(c[hKey] * s).toFixed(1);
+        const slot = alignedSlots ? alignedSlots[idx + 1] : null;
+        const drawX = slot ? +(slot.x + (slot.slotW - pw) / 2).toFixed(1) : curX;
+        const py = isTop ? topAlignY : +(groundY - ph).toFixed(1);
+        const midX = +(drawX + pw / 2).toFixed(1);
+        const labelY = isTop ? +(topAlignY + ph + 8.5).toFixed(1) : +(groundY + 10).toFixed(1);
+
+        // Subtle horizontal open-glass deck line for the Thermaltake Core P1 TG (15" x 15" tabletop stance)
+        const horizontalDeckLine = (!isTop && c.id === 'tt-core-p1')
+          ? `<line x1="${(drawX + 1.5).toFixed(1)}" y1="${(py + 3).toFixed(1)}" x2="${(drawX + pw - 1.5).toFixed(1)}" y2="${(py + 3).toFixed(1)}" stroke="${pal.text}" stroke-width="0.9" stroke-dasharray="2 1.5" />`
+          : '';
+
+        shapes += `
+          <g opacity="${opacity}">
+            <rect x="${drawX.toFixed(1)}" y="${py}" width="${pw}" height="${ph}" rx="2" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.3" />
+            ${horizontalDeckLine}
+            ${showTopVol && !isTop ? `<text x="${midX}" y="${(py - 3.5).toFixed(1)}" text-anchor="middle" font-size="5.7" font-weight="700" fill="${pal.text}">${c.liters}L</text>` : ''}
+            ${showRankLabel ? `<text x="${midX}" y="${labelY}" text-anchor="middle" font-size="6.4" font-weight="800" fill="${pal.text}">#${c.rank}</text>` : ''}
+          </g>
+        `;
+        if (idx < CHASSIS_LIST.length - 1) {
+          dividerXs.push(slot ? +(slot.x + slot.slotW + gap / 2).toFixed(1) : +(curX + pw + gap / 2).toFixed(1));
+        }
+        curX += pw + gap;
+      });
+
+      const headerY = isTop ? (topAlignY - 5) : 11;
+      const groundLine = isTop
+        ? `<line x1="6" y1="${topAlignY}" x2="374" y2="${topAlignY}" stroke="#484f58" stroke-width="1" stroke-dasharray="3 2" />`
+        : `<line x1="6" y1="${groundY}" x2="374" y2="${groundY}" stroke="#484f58" stroke-width="1.2" />`;
+
+      return {
+        headerY,
+        titleText,
+        groundLine,
+        shapes,
+        dividerXs
+      };
+    }
+
+    function renderPanoramaKey() {
+      const keyEl = document.getElementById('panKeyStrip');
+      if (!keyEl) return;
+      keyEl.innerHTML = CHASSIS_LIST.map(c => {
+        const pal = getPalette(c.category);
+        const dim = matchesFilter(c) ? '1' : '0.35';
+        return `<span style="opacity:${dim}; white-space:nowrap;"><strong style="color:${pal.text};">#${c.rank}</strong> ${c.shortCode}</span>`;
+      }).join('');
+    }
+
+    function renderPanorama() {
+      const svg = document.getElementById('panoramaSvg');
+      const mode = state.panoramaAxis;
+
+      document.getElementById('panFrontBtn').classList.toggle('active', mode === 'front');
+      document.getElementById('panSideBtn').classList.toggle('active', mode === 'side');
+      document.getElementById('panTopBtn').classList.toggle('active', mode === 'top');
+      document.getElementById('panAllBtn').classList.toggle('active', mode === 'all');
+
+      const labelMap = {
+        front: 'Front Width × Height (Uniform Scale)',
+        side: 'Side Depth × Height (Uniform Scale)',
+        top: 'Top Footprint Width × Depth (Uniform Scale)',
+        all: 'Column-Aligned 3-Axis Stack (Uniform Scale)'
+      };
+      document.getElementById('panScaleLabel').textContent = labelMap[mode];
+      renderPanoramaKey();
+
+      const gap = 2.6;
+      const sidePad = 8;
+      const availWidth = 380 - sidePad * 2 - gap * CHASSIS_LIST.length;
+
+      // Single uniform scale governed by the widest dimension of each column (max of W and D per item)
+      const colWidthsIn = [
+        IPAD_ANCHOR.w,
+        ...CHASSIS_LIST.map(c => Math.max(c.w, c.d))
+      ];
+      const maxColTotalIn = colWidthsIn.reduce((sum, val) => sum + val, 0);
+      const frontTotalIn = IPAD_ANCHOR.w + CHASSIS_LIST.reduce((sum, c) => sum + c.w, 0);
+      const sUniformCol = +(availWidth / maxColTotalIn).toFixed(3); // ~1.98 px/in
+      const sFront = +(availWidth / frontTotalIn).toFixed(3);      // ~2.25 px/in
+
+      if (mode === 'all') {
+        svg.setAttribute('viewBox', '0 0 380 250');
+        const s = sUniformCol;
+
+        // Build vertical column slots matching Side Depth spacing so Front & Top align above/below
+        let slotCursor = sidePad;
+        const alignedSlots = colWidthsIn.map(inW => {
+          const slotW = +(inW * s).toFixed(1);
+          const slot = { x: slotCursor, slotW, midX: +(slotCursor + slotW / 2).toFixed(1) };
+          slotCursor += slotW + gap;
+          return slot;
+        });
+
+        const colDividers = alignedSlots.slice(0, -1).map(sl => {
+          const divX = +(sl.x + sl.slotW + gap / 2).toFixed(1);
+          return `<line x1="${divX}" y1="15" x2="${divX}" y2="238" stroke="#6e7681" stroke-width="0.6" stroke-dasharray="1 2.5" opacity="0.35" />`;
+        }).join('');
+
+        const frontRow = renderPanoramaRow({
+          axisMode: 'front',
+          titleText: '1. FRONT ELEVATION LINEUP (W × H)',
+          groundY: 72,
+          s,
+          showTopVol: true,
+          showRankLabel: false,
+          alignedSlots
+        });
+
+        const sideRow = renderPanoramaRow({
+          axisMode: 'side',
+          titleText: '2. SIDE DEPTH LINEUP (D × H)',
+          groundY: 146,
+          s,
+          showTopVol: false,
+          showRankLabel: false,
+          alignedSlots
+        });
+
+        const topRow = renderPanoramaRow({
+          axisMode: 'top',
+          titleText: '3. TOP-DOWN FOOTPRINT LINEUP (W × D)',
+          topAlignY: 175,
+          s,
+          showTopVol: false,
+          showRankLabel: true,
+          alignedSlots
+        });
+
+        svg.innerHTML = `
+          ${colDividers}
+          <text x="8" y="11" font-size="7.1" font-weight="800" fill="#8b949e">${frontRow.titleText}</text>
+          <text x="372" y="11" text-anchor="end" font-size="6.7" font-weight="600" fill="#6e7681">Uniform Scale: ${s.toFixed(2)}px = 1&quot;</text>
+          ${frontRow.groundLine}
+          ${frontRow.shapes}
+
+          <text x="8" y="88" font-size="7.1" font-weight="800" fill="#8b949e">${sideRow.titleText}</text>
+          ${sideRow.groundLine}
+          ${sideRow.shapes}
+
+          <text x="8" y="166" font-size="7.1" font-weight="800" fill="#8b949e">${topRow.titleText}</text>
+          ${topRow.groundLine}
+          ${topRow.shapes}
+        `;
+        return;
+      }
+
+      // Single-axis panorama view ('front' | 'side' | 'top')
+      svg.setAttribute('viewBox', '0 0 380 120');
+      const s = mode === 'side' ? sUniformCol : sFront;
+
+      const titleMap = {
+        front: '1. FRONT ELEVATION LINEUP (W × H)',
+        side: '2. SIDE DEPTH LINEUP (D × H)',
+        top: '3. TOP-DOWN FOOTPRINT LINEUP (W × D)'
+      };
+
+      const row = renderPanoramaRow({
+        axisMode: mode,
+        titleText: titleMap[mode],
+        groundY: 98,
+        topAlignY: 24,
+        s,
+        showTopVol: mode !== 'top',
+        showRankLabel: true
+      });
+
+      const singleDividers = row.dividerXs.map(dx =>
+        `<line x1="${dx}" y1="16" x2="${dx}" y2="112" stroke="#6e7681" stroke-width="0.6" stroke-dasharray="1 2.5" opacity="0.35" />`
+      ).join('');
+
+      svg.innerHTML = `
+        ${singleDividers}
+        <text x="8" y="11" font-size="7.2" font-weight="800" fill="#8b949e">${row.titleText}</text>
+        <text x="372" y="11" text-anchor="end" font-size="6.8" font-weight="600" fill="#6e7681">Scale: ${s.toFixed(2)}px = 1&quot;</text>
+        ${row.groundLine}
+        ${row.shapes}
+      `;
+    }
+
+    // =========================================================================
+    // 2. SIMULTANEOUS 3-AXIS BLUEPRINT CARD RENDERER (ALL 3 ANGLES AT ONCE)
+    // =========================================================================
+    function buildThreeAxisCard(c) {
+      const pal = getPalette(c.category);
+      const s = 3.1; // Uniform 3.1 px = 1 inch across every 3-axis card
+      const pct = pctSmaller(c.liters);
+      const volText = c.litersDisplay || `${c.liters}L`;
+      const compText = c.rank === 1 ? 'Full-Tower Baseline' : `${pct}% smaller than Cole's PC`;
+
+      // Scaled dimensions in pixels
+      const ipadW = +(IPAD_ANCHOR.w * s).toFixed(1);
+      const ipadH = +(IPAD_ANCHOR.h * s).toFixed(1);
+      const cw = +(c.w * s).toFixed(1);
+      const ch = +(c.h * s).toFixed(1);
+      const cd = +(c.d * s).toFixed(1);
+
+      // 3 equal-clarity orthogonal zones across 380px viewBox:
+      // Zone 1 (0..136):   1. FRONT (W x H) + 10" iPad & Banana
+      // Zone 2 (138..264): 2. SIDE DEPTH (D x H)
+      // Zone 3 (266..380): 3. TOP FOOTPRINT (W x D)
+      const groundY = 92;
+
+      // Zone 1 coordinates (push Front case right toward divider to clear iPad+Banana label)
+      const z1IpadX = 8;
+      const z1CaseX = +(133 - cw).toFixed(1);
+      const z1CaseY = +(groundY - ch).toFixed(1);
+
+      // Zone 2 coordinates
+      const z2CaseX = 148;
+      const z2CaseY = +(groundY - ch).toFixed(1);
+
+      // Zone 3 coordinates (bottom-aligned to shared groundY baseline)
+      const z3TopY = +(groundY - cd).toFixed(1);
+      const z3CaseX = 278;
+
+      return `
+        <article class="chassis-card ${pal.cardClass}">
+          <div class="card-top">
+            <div class="card-title-group">
+              <div>
+                <span class="rank-chip">#${c.rank}</span>
+                <span class="case-name">${c.name}</span>
+              </div>
+              <div class="case-dims-line">
+                ${c.w}&quot;W &times; ${c.h}&quot;H &times; ${c.d}&quot;D &bull; <strong style="color:${pal.text};">${volText}</strong> (${compText})
+              </div>
+            </div>
+
+            <div class="badge-col">
+              <span class="status-pill ${c.tagClass}">${c.tagText}</span>
+              <span style="font-size:10px; font-weight:700; color:${pal.text};">${c.tierLabel}</span>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg width="100%" viewBox="0 0 380 112" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Simultaneous Front, Side Depth, and Top Plan views for ${c.name}">
+              <!-- Zone Dividers -->
+              <line x1="137" y1="7" x2="137" y2="106" stroke="#30363d" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="266" y1="7" x2="266" y2="106" stroke="#30363d" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- 1. FRONT ELEVATION (W x H) + iPad & Banana -->
+              <text x="8" y="12" font-size="7.1" font-weight="800" fill="#8b949e">1. FRONT (W&times;H)</text>
+              <line x1="7" y1="${groundY}" x2="132" y2="${groundY}" stroke="#484f58" stroke-width="1.1" />
+              ${renderIpadAndBananaSvg(z1IpadX, groundY, s, true)}
+
+              <rect x="${z1CaseX}" y="${z1CaseY}" width="${cw}" height="${ch}" rx="2.5" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.6" />
+              ${c.id === 'tt-core-p1' ? `<line x1="${(z1CaseX + 2).toFixed(1)}" y1="${(z1CaseY + 4).toFixed(1)}" x2="${(z1CaseX + cw - 2).toFixed(1)}" y2="${(z1CaseY + 4).toFixed(1)}" stroke="${pal.text}" stroke-width="1" stroke-dasharray="3 2" />` : ''}
+              <text x="${(z1CaseX + cw / 2).toFixed(1)}" y="${groundY + 10}" text-anchor="middle" font-size="6.7" font-weight="700" fill="${pal.text}">${c.w}&quot;W &times; ${c.h}&quot;H</text>
+
+              <!-- 2. SIDE DEPTH ELEVATION (D x H) -->
+              <text x="145" y="12" font-size="7.1" font-weight="800" fill="#8b949e">2. SIDE DEPTH (D&times;H)</text>
+              <line x1="143" y1="${groundY}" x2="260" y2="${groundY}" stroke="#484f58" stroke-width="1.1" />
+              <rect x="${z2CaseX}" y="${z2CaseY}" width="${cd}" height="${ch}" rx="2.5" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.6" />
+              ${c.id === 'tt-core-p1' ? `<line x1="${(z2CaseX + 2).toFixed(1)}" y1="${(z2CaseY + 4).toFixed(1)}" x2="${(z2CaseX + cd - 2).toFixed(1)}" y2="${(z2CaseY + 4).toFixed(1)}" stroke="${pal.text}" stroke-width="1" stroke-dasharray="3 2" />` : ''}
+              <text x="${(z2CaseX + cd / 2).toFixed(1)}" y="${groundY + 10}" text-anchor="middle" font-size="6.7" font-weight="700" fill="${pal.text}">${c.d}&quot;D &times; ${c.h}&quot;H</text>
+
+              <!-- 3. TOP-DOWN FOOTPRINT (W x D) -->
+              <text x="273" y="12" font-size="7.1" font-weight="800" fill="#8b949e">3. TOP PLAN (W&times;D)</text>
+              <line x1="272" y1="${groundY}" x2="373" y2="${groundY}" stroke="#484f58" stroke-width="1.1" />
+              <rect x="${z3CaseX}" y="${z3TopY}" width="${cw}" height="${cd}" rx="2.5" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.6" />
+              <text x="${(z3CaseX + cw / 2).toFixed(1)}" y="${groundY + 10}" text-anchor="middle" font-size="6.7" font-weight="700" fill="${pal.text}">${c.w}&quot; &times; ${c.d}&quot;</text>
+            </svg>
+          </div>
+
+          <div class="card-footer-note">
+            <span>${c.note}</span>
+            <span style="font-weight:800; color:${pal.text}; white-space:nowrap;">Scale: 3.1px = 1&quot;</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCards() {
+      const filtered = CHASSIS_LIST.filter(matchesFilter);
+      document.getElementById('visibleCountLabel').textContent = `Showing ${filtered.length} of ${CHASSIS_LIST.length}`;
+      document.getElementById('cardsContainer').innerHTML = filtered.map(buildThreeAxisCard).join('');
+    }
+
+    function renderFilterButtons() {
+      document.getElementById('fltAll').className = `filter-pill ${state.filter === 'all' ? 'active-all' : ''}`;
+      document.getElementById('fltMid').className = `filter-pill ${state.filter === 'mid' ? 'active-mid' : ''}`;
+      document.getElementById('fltItx').className = `filter-pill ${state.filter === 'itx' ? 'active-itx' : ''}`;
+      document.getElementById('fltRef').className = `filter-pill ${state.filter === 'ref' ? 'active-ref' : ''}`;
+    }
+
+    function renderAll() {
+      renderFilterButtons();
+      renderPanorama();
+      renderCards();
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+    function setPanoramaAxis(axis) {
+      state.panoramaAxis = axis;
+      renderPanorama();
+    }
+
+    function setFilter(flt) {
+      state.filter = flt;
+      renderAll();
+    }
+
+    function copySizeChartSummary() {
+      const lines = [
+        'ROB & KYLE — 11-CHASSIS UNIFIED 3-AXIS SIZE COMPARISON',
+        '• #1 Benchmark (Cole’s PC — Silent Base 802): 83.7L (9.6"W × 21.8"H × 21.2"D)',
+        '• #2 Typical $1,500 Box Store Prebuilt: ~49.5L (8.5"W × 18.8"H × 19.0"D)',
+        '• Tier 1: Mid-Tier Compact AM4 ($600–$850 | RTX 2070 Super 8GB): Rosewill RWGC1 (41.2L), Cooler Master Elite 301 Lite (34.1L, 59% smaller), Montech Micro-ATX Mesh (32.5L), Fractal Design Pop Mini Air (31.8L), Lian Li DAN A3-mATX (26.3L)',
+        '• Tier 2: Smaller ITX AM5 ($1,000–$1,300 | RTX 2070 Super 8GB): Thermaltake Core P1 TG Horizontal Cube (36.9L, In Hand), Cooler Master NR200P (18.3L), HYTE Revolt 3 Handle (18.4L), SSUPD Meshlicious (14.7L, 82% smaller)',
+        '• VR Ready: Both tiers include DisplayPort + rear USB 3.0 readiness for Oculus Rift S PCVR.',
+        'Interactive Configurator: https://coleflodin.github.io/Rob-and-Kyle-PC-build/'
+      ].join('\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = lines;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {
+        // Ignore clipboard errors if blocked
+      }
+
+      const btn = document.getElementById('copyBtn');
+      const btnText = document.getElementById('copyBtnText');
+      const toast = document.getElementById('toast');
+
+      btn.classList.add('copied');
+      btnText.textContent = 'Size Chart Summary Copied!';
+      toast.classList.add('show');
+
+      clearTimeout(window.__sizeCopyTimer);
+      window.__sizeCopyTimer = setTimeout(() => {
+        btn.classList.remove('copied');
+        btnText.textContent = 'Copy Size Chart Summary';
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>

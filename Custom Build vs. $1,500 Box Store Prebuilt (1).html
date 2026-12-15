@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Custom Build vs. $1,500 Box Store Prebuilt</title>
+  <style>
+    /* =====================================================================
+       INDUSTRIAL-MODERN DARK SLATE DESIGN TOKENS (100% CLIENT-FACING)
+       ===================================================================== */
+    :root {
+      --bg-page: #0b1120;
+      --bg-shell: #0f172a;
+      --bg-card: #1e293b;
+      --bg-elevated: #162032;
+      --border-subtle: #334155;
+      --border-strong: #475569;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-mid: #38bdf8;
+      --accent-mid-bg: rgba(56, 189, 248, 0.14);
+      --accent-mid-border: rgba(56, 189, 248, 0.5);
+
+      --accent-itx: #a78bfa;
+      --accent-itx-bg: rgba(167, 139, 250, 0.14);
+      --accent-itx-border: rgba(167, 139, 250, 0.5);
+
+      --accent-box: #fb923c;
+      --accent-box-bg: rgba(251, 146, 60, 0.13);
+      --accent-box-border: rgba(251, 146, 60, 0.45);
+
+      --good-bg: rgba(16, 185, 129, 0.16);
+      --good-text: #6ee7b7;
+      --good-border: rgba(16, 185, 129, 0.42);
+
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-text: #fcd34d;
+      --warn-border: rgba(245, 158, 11, 0.42);
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-shell);
+      border-left: 1px solid rgba(51, 65, 85, 0.55);
+      border-right: 1px solid rgba(51, 65, 85, 0.55);
+      padding-bottom: 120px;
+      position: relative;
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-mid);
+      background: var(--accent-mid-bg);
+      border: 1px solid var(--accent-mid-border);
+      border-radius: var(--radius-pill);
+      padding: 6px 11px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .back-pill:hover, .back-pill:active {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    /* Main Content */
+    .main-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Punchy Takeaway Banner */
+    .takeaway-card {
+      background: linear-gradient(145deg, #1e293b 0%, #131c2e 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .takeaway-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #34d399;
+      margin-bottom: 4px;
+    }
+
+    .takeaway-headline {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .takeaway-copy {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Quick Option Selector Pills (Mobile Focus + All 3 View) */
+    .col-header-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .col-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .col-card.mid {
+      border-color: var(--accent-mid-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.12) 0%, rgba(30, 41, 59, 0.95) 100%);
+    }
+
+    .col-card.itx {
+      border-color: var(--accent-itx-border);
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.14) 0%, rgba(30, 41, 59, 0.95) 100%);
+    }
+
+    .col-card.box {
+      border-color: var(--accent-box-border);
+      background: linear-gradient(180deg, rgba(251, 146, 60, 0.11) 0%, rgba(30, 41, 59, 0.95) 100%);
+    }
+
+    .col-badge {
+      display: inline-block;
+      margin: 0 auto;
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+    }
+
+    .col-badge.mid { background: var(--accent-mid-bg); color: var(--accent-mid); }
+    .col-badge.itx { background: var(--accent-itx-bg); color: var(--accent-itx); }
+    .col-badge.box { background: var(--accent-box-bg); color: var(--accent-box); }
+
+    .col-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .col-price {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .col-price.mid { color: var(--accent-mid); }
+    .col-price.itx { color: var(--accent-itx); }
+    .col-price.box { color: var(--accent-box); }
+
+    .col-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive View Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0b1120;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .tab-btn.active {
+      background: var(--text-primary);
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Comparison Row Cards */
+    .rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+    }
+
+    .comp-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .comp-metric {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .comp-verdict {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--good-bg);
+      color: var(--good-text);
+      border: 1px solid var(--good-border);
+      white-space: nowrap;
+    }
+
+    .comp-verdict.neutral {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .cell {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: var(--radius-sm);
+      padding: 8px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cell.win-mid {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .cell.win-itx {
+      border-color: rgba(167, 139, 250, 0.48);
+      background: rgba(167, 139, 250, 0.09);
+    }
+
+    .cell.warn-box {
+      border-color: rgba(251, 146, 60, 0.35);
+      background: rgba(251, 146, 60, 0.05);
+    }
+
+    .cell-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cell-tag.mid { color: var(--accent-mid); }
+    .cell-tag.itx { color: var(--accent-itx); }
+    .cell-tag.box { color: var(--accent-box); }
+
+    .cell-main {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .cell-detail {
+      font-size: 9.8px;
+      color: var(--text-secondary);
+      line-height: 1.25;
+    }
+
+    /* Visual Volume & Cost Bar Card */
+    .visual-summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 13px;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #0b1120;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      display: flex;
+    }
+
+    .bar-fill {
+      height: 100%;
+    }
+
+    .bar-fill.first {
+      border-top-left-radius: var(--radius-pill);
+      border-bottom-left-radius: var(--radius-pill);
+    }
+
+    .bar-fill.only {
+      border-radius: var(--radius-pill);
+    }
+
+    .bar-fill.retail-ext {
+      background: var(--accent-box);
+      border-top-right-radius: var(--radius-pill);
+      border-bottom-right-radius: var(--radius-pill);
+      border-left: 1.5px solid #0b1120;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Sticky Bottom Action Bar */
+    .sticky-footer-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .sticky-footer {
+      width: 100%;
+      max-width: 560px;
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+      padding: 10px 14px 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .footer-btn {
+      flex: 1 1 0;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.16s ease;
+    }
+
+    .footer-btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .btn-primary.copied {
+      background: #10b981;
+      color: #042f2e;
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: var(--accent-mid);
+      border: 1px solid var(--accent-mid-border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #10b981;
+      color: #042f2e;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div>
+        <h1 class="header-title">Custom Build vs. $1,500 Box Store</h1>
+        <div class="header-sub">Side-by-Side Value, Size &amp; Gaming Breakdown</div>
+      </div>
+      <a href="https://coleflodin.github.io/Rob-and-Kyle-PC-build/" class="back-pill">
+        &larr; Configurator
+      </a>
+    </header>
+
+    <main class="main-body">
+      <!-- PUNCHY EXECUTIVE SUMMARY -->
+      <section class="takeaway-card" aria-label="Bottom-line comparison">
+        <div class="takeaway-eyebrow">Comparative Cost Analysis</div>
+        <h2 class="takeaway-headline">Save $300–$900+ out the door, get a dramatically smaller PC, and avoid generic retail parts.</h2>
+        <p class="takeaway-copy">
+          A typical $1,399–$1,499 big-box gaming tower jumps to <strong>~$1,605 after SC sales tax</strong>, locks you into a bulky 45L–55L glass tower with an unbranded power supply, and includes zero VR gear. Both custom tiers are tuned specifically for Kyle&rsquo;s games, desk footprint, and portability.
+        </p>
+      </section>
+
+      <!-- 3-COLUMN OPTION HEADER CARDS -->
+      <section class="col-header-grid" aria-label="Build options overview">
+        <div class="col-card mid">
+          <span class="col-badge mid">Tier 1 &bull; Best Value</span>
+          <div class="col-name">Mid-Tier Compact AM4</div>
+          <div class="col-price mid">$600–$850</div>
+          <div class="col-sub" style="color:#cbd5e1; font-weight:700;">($998–$1,248 retail)</div>
+          <div class="col-sub">No extra retail tax &bull; ~34L</div>
+        </div>
+
+        <div class="col-card itx">
+          <span class="col-badge itx">Tier 2 &bull; SFF Pro</span>
+          <div class="col-name">Smaller ITX AM5</div>
+          <div class="col-price itx">$1,000–$1,300</div>
+          <div class="col-sub" style="color:#cbd5e1; font-weight:700;">($1,515–$1,790 retail)</div>
+          <div class="col-sub">Ultra-compact &bull; 14.7L–36.9L</div>
+        </div>
+
+        <div class="col-card box">
+          <span class="col-badge box">Retail Prebuilt</span>
+          <div class="col-name">$1,500 Box Store</div>
+          <div class="col-price box">~$1,605 OTD</div>
+          <div class="col-sub">$1,499 + ~$105 SC tax &bull; ~45L–55L</div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE CATEGORY TABS -->
+      <nav class="tab-bar" role="tablist" aria-label="Comparison category">
+        <button type="button" id="tabSpecs" class="tab-btn active" role="tab" aria-selected="true" onclick="setTab('specs')">
+          At a Glance Specs
+        </button>
+        <button type="button" id="tabGaming" class="tab-btn" role="tab" aria-selected="false" onclick="setTab('gaming')">
+          Gaming &amp; VR
+        </button>
+        <button type="button" id="tabValue" class="tab-btn" role="tab" aria-selected="false" onclick="setTab('value')">
+          True Out-of-Pocket
+        </button>
+      </nav>
+
+      <!-- DYNAMIC COMPARISON ROWS -->
+      <section id="rowsContainer" class="rows-stack" aria-live="polite"></section>
+
+      <!-- VISUAL OUT-THE-DOOR COST & CASE VOLUME BARS -->
+      <section class="visual-summary-card" aria-label="Out-the-door cost comparison">
+        <div class="comp-row-head" style="margin-bottom:2px;">
+          <span class="comp-metric">Out-the-Door Price Comparison</span>
+          <span class="comp-verdict">Save up to $905</span>
+        </div>
+        <div style="font-size:11px; color:var(--text-secondary);">
+          Solid blue/purple = your custom price &bull; <span style="color:var(--accent-box); font-weight:700;">Orange extension</span> = equivalent retail + ship value.
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-row">
+            <div class="bar-labels">
+              <span style="color:var(--accent-mid);">Tier 1: Mid-Tier Compact (AM4)</span>
+              <span>$600–$850 <span style="color:var(--accent-box); font-size:10px;">($998–$1,248 retail)</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill first" style="width:45%; background:var(--accent-mid);"></div>
+              <div class="bar-fill retail-ext" style="width:25%;" title="Equivalent Retail + Ship Value"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-labels">
+              <span style="color:var(--accent-itx);">Tier 2: Smaller ITX (AM5)</span>
+              <span>$1,000–$1,300 <span style="color:var(--accent-box); font-size:10px;">($1,515–$1,790 retail)</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill first" style="width:68%; background:var(--accent-itx);"></div>
+              <div class="bar-fill retail-ext" style="width:27%;" title="Equivalent Retail + Ship Value"></div>
+            </div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-labels">
+              <span style="color:var(--accent-box);">Box Store Prebuilt ($1,499 + ~7% SC Tax)</span>
+              <span>~$1,605</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill only" style="width:92%; background:var(--accent-box);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- STICKY BOTTOM ACTION BAR -->
+  <footer class="sticky-footer-wrap">
+    <div class="sticky-footer">
+      <a href="https://coleflodin.github.io/Rob-and-Kyle-PC-build/" class="footer-btn btn-secondary">
+        &larr; Open Configurator
+      </a>
+      <button type="button" id="copyBtn" class="footer-btn btn-primary" onclick="copyComparison()">
+        <span id="copyBtnText">Copy Comparison Summary</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Comparison Copied!</div>
+
+  <script>
+    // =========================================================================
+    // CLIENT-FACING COMPARISON DATA (ZERO INTERNAL BUILDER COSTS EXPOSED)
+    // =========================================================================
+    const TAB_DATA = {
+      specs: [
+        {
+          metric: 'Graphics Card (GPU)',
+          verdict: 'Zero GPU Bottleneck at 1080p',
+          mid: {
+            cls: 'win-mid',
+            main: 'RTX 2070 Super 8GB',
+            detail: '256-bit bus • Proven 1080p/1440p & VR powerhouse'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: 'RTX 2070 Super 8GB',
+            detail: '256-bit bus • Proven 1080p/1440p & VR powerhouse'
+          },
+          box: {
+            cls: '',
+            main: 'RTX 5060 8GB (OEM)',
+            detail: 'Entry 128-bit 8GB card • Basic single/dual-fan cooler'
+          }
+        },
+        {
+          metric: 'Processor & Platform',
+          verdict: 'AM5 Wins Longevity',
+          mid: {
+            cls: 'win-mid',
+            main: 'Ryzen 5 3600 (6C/12T)',
+            detail: 'AM4 mATX board • Upgradable to Ryzen 7 5700X3D'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: 'AM5 Current-Gen',
+            detail: 'Ryzen 5 9600X (Zen 5) • JGINYUE B650I Night Devil ITX'
+          },
+          box: {
+            cls: 'warn-box',
+            main: 'Ryzen 7 8700F / Ultra 5 225F',
+            detail: 'Cut-down OEM motherboard • Locked BIOS & limited VRM'
+          }
+        },
+        {
+          metric: 'Memory & NVMe Storage',
+          verdict: 'Fast Gen4 NVMe',
+          mid: {
+            cls: 'win-mid',
+            main: '16GB or 32GB DDR4 + 500GB–1TB NVMe',
+            detail: 'Clean Windows install, zero bloat'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: '32GB DDR5 + 1TB NVMe',
+            detail: 'High-speed dual-channel DDR5 + PCIe Gen4 SSD'
+          },
+          box: {
+            cls: 'warn-box',
+            main: '16GB DDR5 + 1TB DRAM-less SSD',
+            detail: 'Often single-stick RAM + heavy preinstalled bloatware'
+          }
+        },
+        {
+          metric: 'Case Footprint & Weight',
+          verdict: 'Up to 70% Smaller',
+          mid: {
+            cls: 'win-mid',
+            main: '~34.1L Compact mATX',
+            detail: 'Mesh front (Cooler Master / Montech) • Easy desk fit'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: '14.7L–36.9L SFF / Open Cube',
+            detail: 'Meshlicious (14.7L) or Revolt 3 handle • Backpack/car ready'
+          },
+          box: {
+            cls: 'warn-box',
+            main: '~45L–55L Bulky ATX Tower',
+            detail: 'Heavy tempered-glass aquarium box • Takes huge desk space'
+          }
+        }
+      ],
+
+      gaming: [
+        {
+          metric: 'Kyle’s Core Games (1080p High)',
+          verdict: '144–240+ FPS Ready',
+          mid: {
+            cls: 'win-mid',
+            main: '144–240+ FPS Smooth',
+            detail: 'Crushes Fortnite, Minecraft, Rocket League & MK1'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: '200–300+ FPS Competitive',
+            detail: 'Zen 5 single-core speed eliminates frame drops in Fortnite'
+          },
+          box: {
+            cls: '',
+            main: '165–240+ FPS',
+            detail: 'Similar 1080p frame rates at nearly 2× the price'
+          }
+        },
+        {
+          metric: 'PCVR & Oculus Rift S Support',
+          verdict: 'VR Included Option',
+          mid: {
+            cls: 'win-mid',
+            main: 'Oculus Rift S Option Included',
+            detail: 'Dedicated DisplayPort + rear USB 3.0 tuned for PCVR'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: 'Oculus Rift S Option Included',
+            detail: 'Full DisplayPort + high-bandwidth rear USB 3.2 ports'
+          },
+          box: {
+            cls: 'warn-box',
+            main: 'Zero VR Hardware ($0 value)',
+            detail: 'PC only — adding a headset pushes total past $1,850+'
+          }
+        },
+        {
+          metric: 'Cooling & Acoustic Noise',
+          verdict: 'High-Airflow Mesh',
+          mid: {
+            cls: 'win-mid',
+            main: 'Full Mesh Intake Airflow',
+            detail: 'Custom fan curves tuned quiet for bedroom/desk use'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: 'Direct Fresh-Air Intake',
+            detail: 'GPU & CPU pull cool air straight through mesh panels'
+          },
+          box: {
+            cls: 'warn-box',
+            main: 'Choked Glass Front + Loud Fans',
+            detail: 'Budget RGB fans wired to Molex/hub at fixed high RPM'
+          }
+        },
+        {
+          metric: 'Portability Between Rooms / Trips',
+          verdict: 'Built to Move',
+          mid: {
+            cls: 'win-mid',
+            main: 'Manageable Compact Tower',
+            detail: 'Lighter & noticeably shorter than standard mid-towers'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: 'Effortless Grab-and-Go',
+            detail: 'Revolt 3 integrated handle or shoebox-sized 14.7L footprint'
+          },
+          box: {
+            cls: 'warn-box',
+            main: '30+ lb Fragile Glass Box',
+            detail: 'Awkward to carry; glass panels risk shattering in transit'
+          }
+        }
+      ],
+
+      value: [
+        {
+          metric: 'True Out-the-Door Price',
+          verdict: 'Save $300–$905+',
+          mid: {
+            cls: 'win-mid',
+            main: '$600–$850 Total',
+            detail: 'Zero surprise retail checkout tax • Fits initial budget'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: '$1,000–$1,300 Total',
+            detail: 'Still $300–$600 less than a taxed box-store tower'
+          },
+          box: {
+            cls: 'warn-box',
+            main: '~$1,605 Out the Door',
+            detail: '$1,399–$1,499 sticker + ~7% SC sales tax (~$105)'
+          }
+        },
+        {
+          metric: 'Power Supply & Part Transparency',
+          verdict: 'Known Retail Parts',
+          mid: {
+            cls: 'win-mid',
+            main: 'Verified 650W Name-Brand PSU',
+            detail: 'Every component inspected, stress-tested & documented'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: 'Modular SFX/ATX Name-Brand PSU',
+            detail: 'High-efficiency unit with clean custom cable routing'
+          },
+          box: {
+            cls: 'warn-box',
+            main: 'Mystery Unlisted OEM PSU',
+            detail: 'Box stores hide PSU & motherboard brand to cut costs'
+          }
+        },
+        {
+          metric: '5-Year Upgradeability',
+          verdict: 'Standard Off-the-Shelf',
+          mid: {
+            cls: 'win-mid',
+            main: 'Standard mATX + ATX PSU',
+            detail: 'Drop in an X3D CPU or newer GPU anytime with zero lock-in'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: 'AM5 Socket Supported Through 2027+',
+            detail: 'Future Ryzen CPUs & GPUs drop right in'
+          },
+          box: {
+            cls: 'warn-box',
+            main: 'Proprietary / Cut-Down Board',
+            detail: 'Limited BIOS updates, tight PSU headroom, fewer M.2 slots'
+          }
+        },
+        {
+          metric: 'Local Setup & Direct Support',
+          verdict: '1-on-1 Local Builder',
+          mid: {
+            cls: 'win-mid',
+            main: 'Turnkey Setup + Direct Support',
+            detail: 'Drivers, XMP/EXPO, fan curves & VR pre-configured'
+          },
+          itx: {
+            cls: 'win-itx',
+            main: 'Turnkey Setup + Direct Support',
+            detail: 'No shipping damage roulette or 1-800 warranty hold times'
+          },
+          box: {
+            cls: 'warn-box',
+            main: '1-800 Call Center / Mail-In RMA',
+            detail: 'If a part fails, you box up the whole PC and ship it away'
+          }
+        }
+      ]
+    };
+
+    let activeTab = 'specs';
+
+    function renderRows() {
+      const container = document.getElementById('rowsContainer');
+      const rows = TAB_DATA[activeTab];
+
+      container.innerHTML = rows.map(row => `
+        <article class="comp-card">
+          <div class="comp-row-head">
+            <h3 class="comp-metric">${row.metric}</h3>
+            <span class="comp-verdict">${row.verdict}</span>
+          </div>
+
+          <div class="comp-grid">
+            <div class="cell ${row.mid.cls}">
+              <span class="cell-tag mid">Tier 1 &bull; Compact</span>
+              <div class="cell-main">${row.mid.main}</div>
+              <div class="cell-detail">${row.mid.detail}</div>
+            </div>
+
+            <div class="cell ${row.itx.cls}">
+              <span class="cell-tag itx">Tier 2 &bull; ITX</span>
+              <div class="cell-main">${row.itx.main}</div>
+              <div class="cell-detail">${row.itx.detail}</div>
+            </div>
+
+            <div class="cell ${row.box.cls}">
+              <span class="cell-tag box">$1,500 Box Store</span>
+              <div class="cell-main">${row.box.main}</div>
+              <div class="cell-detail">${row.box.detail}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setTab(tabId) {
+      activeTab = tabId;
+      document.getElementById('tabSpecs').classList.toggle('active', tabId === 'specs');
+      document.getElementById('tabSpecs').setAttribute('aria-selected', tabId === 'specs');
+
+      document.getElementById('tabGaming').classList.toggle('active', tabId === 'gaming');
+      document.getElementById('tabGaming').setAttribute('aria-selected', tabId === 'gaming');
+
+      document.getElementById('tabValue').classList.toggle('active', tabId === 'value');
+      document.getElementById('tabValue').setAttribute('aria-selected', tabId === 'value');
+
+      renderRows();
+    }
+
+    function copyComparison() {
+      const summary = [
+        'CUSTOM PC OPTIONS VS. $1,500 BOX STORE PREBUILT',
+        '1. Tier 1 — Mid-Tier Compact AM4 ($600–$850 OTD): Ryzen 5 3600 + RTX 2070 Super 8GB, 16GB or 32GB DDR4, 500GB–1TB NVMe, compact ~34L mesh case, Oculus Rift S VR ready. Saves ~$750–$1,000 vs. retail.',
+        '2. Tier 2 — Smaller ITX AM5 ($1,000–$1,300 OTD): AM5 Current-Gen Ryzen 5 9600X + B650I ITX, RTX 2070 Super 8GB, 32GB DDR5, 1TB Gen4 NVMe, ultra-compact 14.7L–36.9L SFF chassis. Saves ~$300–$600 vs. retail.',
+        '3. Typical $1,500 Box Store Prebuilt (~$1,605 OTD after SC tax): RTX 5060 8GB, bulky ~45L–55L glass tower, unlisted OEM PSU/board, bloatware, zero VR included.',
+        'Interactive Configurator: https://coleflodin.github.io/Rob-and-Kyle-PC-build/'
+      ].join('\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {
+        // Ignore clipboard errors if blocked
+      }
+
+      const btn = document.getElementById('copyBtn');
+      const btnText = document.getElementById('copyBtnText');
+      const toast = document.getElementById('toast');
+
+      btn.classList.add('copied');
+      btnText.textContent = 'Copied Summary!';
+      toast.classList.add('show');
+
+      clearTimeout(window.__compCopyTimer);
+      window.__compCopyTimer = setTimeout(() => {
+        btn.classList.remove('copied');
+        btnText.textContent = 'Copy Comparison Summary';
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    window.addEventListener('DOMContentLoaded', renderRows);
+  </script>
+</body>
+</html>

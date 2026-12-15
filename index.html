@@ -5,34 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rob &amp; Kyle PC Build Configurator</title>
   <style>
-    /* =====================================================================
-       INDUSTRIAL-MODERN DARK SLATE TOKENS & STRICT MOBILE VIEWPORT
-       ===================================================================== */
     :root {
       --bg-page: #090e1a;
       --bg-shell: #0f172a;
       --bg-card: #1e293b;
-      --bg-card-alt: #162033;
-      --border-subtle: #334155;
+      --bg-card-inner: #131c2e;
+      --border: #334155;
       --border-strong: #475569;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-
+      --text: #f8fafc;
+      --text-dim: #94a3b8;
       --sky: #38bdf8;
       --sky-bg: rgba(56, 189, 248, 0.14);
       --sky-border: rgba(56, 189, 248, 0.55);
-
       --violet: #a78bfa;
       --violet-bg: rgba(167, 139, 250, 0.15);
       --violet-border: rgba(167, 139, 250, 0.55);
-
       --emerald: #34d399;
-      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-bg: rgba(16, 185, 129, 0.15);
       --emerald-border: rgba(16, 185, 129, 0.45);
-
       --amber: #fbbf24;
-      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-bg: rgba(245, 158, 11, 0.14);
       --amber-border: rgba(245, 158, 11, 0.45);
     }
 
@@ -47,15 +39,18 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
+      background: var(--bg-page);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Hide builder-only elements cleanly when Client View is active */
-    body.client-view .builder-only {
+    body.client-mode .builder-only {
+      display: none !important;
+    }
+
+    .hidden {
       display: none !important;
     }
 
@@ -64,14 +59,14 @@
       max-width: 540px;
       min-height: 100vh;
       margin: 0 auto;
-      background-color: var(--bg-shell);
+      background: var(--bg-shell);
       border-left: 1px solid rgba(51, 65, 85, 0.65);
       border-right: 1px solid rgba(51, 65, 85, 0.65);
-      padding-bottom: 96px;
+      padding-bottom: 94px;
       overflow-x: hidden;
     }
 
-    /* 1. Sticky Top Header */
+    /* 1. Sticky Header */
     .top-header {
       position: sticky;
       top: 0;
@@ -80,525 +75,426 @@
       background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .header-info {
+    .header-left {
       min-width: 0;
       flex: 1 1 auto;
     }
 
     .header-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .header-sub {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-secondary);
+      font-size: 10.5px;
+      color: var(--text-dim);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 1px;
     }
 
-    .client-toggle-btn {
+    .toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: #0b1120;
       border: 1px solid var(--border-strong);
       border-radius: 9999px;
-      padding: 5px 9px 5px 11px;
-      color: var(--text-primary);
+      padding: 5px 8px 5px 10px;
+      color: var(--text);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .client-toggle-btn:hover {
-      border-color: #64748b;
-    }
-
-    .toggle-track {
-      position: relative;
+    .toggle-pill {
       display: inline-flex;
       align-items: center;
-      width: 34px;
+      width: 32px;
       height: 18px;
       border-radius: 9999px;
       background: #334155;
       padding: 2px;
-      transition: background-color 0.2s ease;
+      transition: background 0.2s ease;
     }
 
-    .toggle-dot {
+    .toggle-knob {
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: #fff;
+      transition: transform 0.2s ease;
     }
 
-    body.client-view .toggle-track {
+    body.client-mode .toggle-pill {
       background: #10b981;
     }
 
-    body.client-view .toggle-dot {
-      transform: translateX(16px);
+    body.client-mode .toggle-knob {
+      transform: translateX(14px);
     }
 
-    /* 2. Sub-Header Navigation Bar */
+    /* 2. Top Nav Bar */
     .nav-bar {
       width: 100%;
-      background: linear-gradient(90deg, rgba(14, 116, 144, 0.22) 0%, rgba(15, 23, 42, 0.95) 50%, rgba(146, 64, 14, 0.22) 100%);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 9px 12px;
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.2) 0%, #0f172a 50%, rgba(146, 64, 14, 0.2) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .nav-link {
+    .nav-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       font-size: 11px;
       font-weight: 800;
-      padding: 8px 8px;
-      border-radius: 11px;
+      padding: 8px 6px;
+      border-radius: 10px;
       text-decoration: none;
-      transition: transform 0.12s ease, background-color 0.15s ease;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
-    .nav-link:active {
-      transform: scale(0.985);
-    }
-
-    .nav-link.chart {
+    .nav-btn.sky {
       color: #bae6fd;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
     }
 
-    .nav-link.chart:hover {
-      background: rgba(56, 189, 248, 0.24);
-    }
-
-    .nav-link.compare {
+    .nav-btn.amber {
       color: #fde68a;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.42);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
     }
 
-    .nav-link.compare:hover {
-      background: rgba(245, 158, 11, 0.24);
-    }
-
-    /* Main Content Flow */
-    .main-content {
+    /* Main Content */
+    .main-wrap {
       width: 100%;
-      padding: 14px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    /* Builder Mode Notice Banner */
+    /* Builder Banner */
     .builder-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.38);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
       border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 11.5px;
+      padding: 8px 11px;
+      font-size: 11px;
       color: #fde68a;
     }
 
-    .hide-rob-btn {
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(251, 191, 36, 0.55);
+    .hide-btn {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.6);
       color: #fef08a;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 9999px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .hide-rob-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Section Headings */
-    .sec-block {
+    /* Sections */
+    .sec {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .sec-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-secondary);
+      color: var(--text-dim);
     }
 
-    .pill-badge {
+    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 9999px;
       border: 1px solid transparent;
       white-space: nowrap;
     }
 
-    .pill-sky {
-      background: var(--sky-bg);
-      color: #7dd3fc;
-      border-color: var(--sky-border);
-    }
+    .badge-sky { background: var(--sky-bg); color: #7dd3fc; border-color: var(--sky-border); }
+    .badge-violet { background: var(--violet-bg); color: #c4b5fd; border-color: var(--violet-border); }
+    .badge-emerald { background: var(--emerald-bg); color: #6ee7b7; border-color: var(--emerald-border); }
+    .badge-amber { background: var(--amber-bg); color: #fcd34d; border-color: var(--amber-border); }
+    .badge-slate { background: rgba(100, 116, 139, 0.2); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
 
-    .pill-violet {
-      background: var(--violet-bg);
-      color: #c4b5fd;
-      border-color: var(--violet-border);
-    }
-
-    .pill-emerald {
-      background: var(--emerald-bg);
-      color: #6ee7b7;
-      border-color: var(--emerald-border);
-    }
-
-    .pill-amber {
-      background: var(--amber-bg);
-      color: #fcd34d;
-      border-color: var(--amber-border);
-    }
-
-    .pill-slate {
-      background: rgba(100, 116, 139, 0.2);
-      color: #cbd5e1;
-      border-color: rgba(148, 163, 184, 0.35);
-    }
-
-    /* 3. Tier Cards Grid */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 440px) {
-      .tier-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .tier-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border-subtle);
-      border-radius: 15px;
-      padding: 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
-    }
-
-    .tier-card:active {
-      transform: scale(0.99);
-    }
-
-    .tier-card.active-sky {
-      border-color: var(--sky);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.15) 0%, #1e293b 100%);
-      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.18);
-    }
-
-    .tier-card.active-violet {
-      border-color: var(--violet);
-      background: linear-gradient(180deg, rgba(167, 139, 250, 0.16) 0%, #1e293b 100%);
-      box-shadow: 0 6px 20px rgba(109, 40, 217, 0.2);
-    }
-
-    .tier-name {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.25;
-      margin-top: 5px;
-    }
-
-    .tier-price {
-      font-size: 15px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .tier-retail {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .tier-specs-box {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(51, 65, 85, 0.85);
-      border-radius: 10px;
-      padding: 8px 9px;
-      font-size: 11px;
-      color: #cbd5e1;
-      line-height: 1.4;
-    }
-
-    .tier-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .mini-tag {
-      font-size: 9px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 2px 7px;
-      border-radius: 9999px;
-      border: 1px solid transparent;
-    }
-
-    /* 4. Case Footprint Grid */
-    .case-grid {
+    /* Grids */
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 9px;
     }
 
     @media (min-width: 440px) {
-      .case-grid {
+      .grid-2 {
         grid-template-columns: 1fr 1fr;
       }
     }
 
-    .case-card {
+    /* Tier Cards */
+    .tier-card {
       background: var(--bg-card);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 13px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
       padding: 11px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+      gap: 7px;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .case-card:active {
-      transform: scale(0.99);
-    }
-
-    .case-card.active-sky {
+    .tier-card.selected-sky {
       border-color: var(--sky);
-      background: rgba(56, 189, 248, 0.11);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.15) 0%, #1e293b 100%);
     }
 
-    .case-card.active-violet {
+    .tier-card.selected-violet {
       border-color: var(--violet);
-      background: rgba(167, 139, 250, 0.12);
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.16) 0%, #1e293b 100%);
     }
 
-    .case-top {
+    .tier-name {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .tier-price {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .tier-sub {
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    .tier-spec-box {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    /* Case Cards */
+    .case-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .case-card.selected-sky {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .case-card.selected-violet {
+      border-color: var(--violet);
+      background: rgba(167, 139, 250, 0.13);
+    }
+
+    .case-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 6px;
     }
 
-    .case-name {
+    .case-title {
       font-size: 12.5px;
       font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.25;
     }
 
-    .case-liters {
-      font-size: 12px;
+    .case-vol {
+      font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
     }
 
     .case-dims {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #cbd5e1;
+      margin-top: 2px;
     }
 
     .case-note {
-      font-size: 10.5px;
-      color: var(--text-secondary);
-      line-height: 1.35;
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 2px;
     }
 
     .case-foot {
-      margin-top: 2px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      margin-top: 4px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(51, 65, 85, 0.65);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 4px;
       font-size: 10px;
-      color: var(--text-secondary);
+      color: #94a3b8;
     }
 
-    /* 5. Live 3-Axis To-Scale Blueprint Card */
-    .blueprint-card {
+    /* Shop Reference Strip */
+    .ref-strip {
+      background: var(--bg-card-inner);
+      border: 1px dashed var(--border-strong);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 10.5px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    /* Blueprint Box */
+    .bp-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      gap: 8px;
     }
 
-    .blueprint-meta {
-      background: #0f172a;
-      border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 9px 11px;
+    .bp-meta {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
     }
 
-    .blueprint-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .svg-stage {
+    .svg-box {
       width: 100%;
       background-color: #080d19;
       background-image:
         linear-gradient(rgba(51, 65, 85, 0.24) 1px, transparent 1px),
         linear-gradient(90deg, rgba(51, 65, 85, 0.24) 1px, transparent 1px);
-      background-size: 18px 18px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 6px;
+      background-size: 16px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
       overflow: hidden;
     }
 
-    .svg-stage svg {
+    .svg-box svg {
       width: 100%;
       height: auto;
       display: block;
     }
 
-    .blueprint-legend {
+    .bp-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px;
-      font-size: 10.5px;
-      color: var(--text-secondary);
-      padding: 0 2px;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-dim);
     }
 
-    /* 6. Complete Build Spec & Value Table */
-    .table-card {
+    /* Spec Table */
+    .table-wrap {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
     }
 
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table.spec-table {
+    table.spec-tbl {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
     }
 
-    table.spec-table thead tr {
-      background: #0f172a;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 10px;
+    table.spec-tbl thead tr {
+      background: var(--bg-card-inner);
+      border-bottom: 1px solid var(--border);
+      font-size: 9.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
     }
 
-    table.spec-table th,
-    table.spec-table td {
-      padding: 9px 10px;
+    table.spec-tbl th,
+    table.spec-tbl td {
+      padding: 8px 9px;
       vertical-align: top;
     }
 
-    table.spec-table tbody tr {
+    table.spec-tbl tbody tr {
       border-bottom: 1px solid rgba(51, 65, 85, 0.55);
     }
 
-    table.spec-table tfoot tr {
-      background: #0f172a;
+    table.spec-tbl tfoot tr {
+      background: var(--bg-card-inner);
       border-top: 1.5px solid var(--border-strong);
       font-weight: 800;
     }
 
-    .num-col {
+    .col-r {
       text-align: right;
       white-space: nowrap;
     }
 
-    /* 7. Sticky Bottom Action Bar */
-    .sticky-bar-wrap {
+    /* Sticky Footer */
+    .sticky-wrap {
       position: fixed;
       bottom: 0;
       left: 0;
@@ -617,57 +513,50 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-strong);
-      box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.5);
-      padding: 9px 12px;
+      box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.5);
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .sticky-info {
+    .sticky-txt {
       min-width: 0;
       flex: 1 1 auto;
     }
 
-    .sticky-case {
-      font-size: 11px;
+    .sticky-top {
+      font-size: 10.5px;
       font-weight: 700;
-      color: var(--text-secondary);
+      color: var(--text-dim);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .sticky-price {
-      font-size: 13px;
+    .sticky-bot {
+      font-size: 12.5px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-top: 1px;
     }
 
     .copy-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       background: #f8fafc;
       color: #0f172a;
       border: none;
-      border-radius: 11px;
-      font-size: 11.5px;
+      border-radius: 10px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 10px 13px;
+      padding: 9px 11px;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-
-    .copy-btn:active {
-      transform: scale(0.98);
     }
 
     .copy-btn.copied {
@@ -675,24 +564,22 @@
       color: #022c22;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
-      top: 64px;
+      top: 60px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 60;
       background: #34d399;
       color: #022c22;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 9999px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      white-space: nowrap;
     }
 
     .toast.show {
@@ -703,96 +590,124 @@
 <body>
   <div class="app-shell">
 
-    <!-- 1. STICKY TOP HEADER -->
+    <!-- 1. TOP STICKY HEADER -->
     <header class="top-header">
-      <div class="header-info">
+      <div class="header-left">
         <h1 class="header-title">Rob &amp; Kyle PC Build Configurator</h1>
         <div class="header-sub">Custom Compact &amp; SFF Builds &bull; Oculus Rift S Ready</div>
       </div>
 
-      <button
-        id="clientViewBtn"
-        type="button"
-        aria-pressed="false"
-        class="client-toggle-btn"
-        onclick="toggleClientView()"
-      >
-        <span id="clientToggleText">Client View</span>
-        <span class="toggle-track" aria-hidden="true">
-          <span class="toggle-dot"></span>
-        </span>
+      <button type="button" id="clientToggleBtn" class="toggle-btn" aria-pressed="false" onclick="window.toggleClientMode()">
+        <span id="clientToggleLbl">Client View</span>
+        <span class="toggle-pill" aria-hidden="true"><span class="toggle-knob"></span></span>
       </button>
     </header>
 
-    <!-- 2. TOP NAVIGATION BAR -->
-    <nav class="nav-bar" aria-label="Comparison Guides">
-      <a href="./chassis_size_chart.html" class="nav-link chart">
-        All 11 Cases (3D Scale) &rarr;
-      </a>
-      <a href="./box_store_vs_custom_comparison.html" class="nav-link compare">
-        Vs. $1,500 Box Store &rarr;
-      </a>
+    <!-- 2. NAVIGATION BAR -->
+    <nav class="nav-bar" aria-label="Comparison Links">
+      <a href="./chassis_size_chart.html" class="nav-btn sky">All 10 Cases (3D Scale) &rarr;</a>
+      <a href="./box_store_vs_custom_comparison.html" class="nav-btn amber">Vs. $1,500 Box Store &rarr;</a>
     </nav>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main class="main-wrap">
 
-      <!-- BUILDER MODE BANNER (Hidden automatically when Client View is active) -->
-      <div class="builder-only builder-banner" role="region" aria-label="Builder Mode Notice">
-        <span><strong>Builder Mode Active:</strong> Showing internal costs &amp; inventory tags.</span>
-        <button type="button" class="hide-rob-btn" onclick="toggleClientView()">
-          Hide for Rob
-        </button>
+      <!-- 3. BUILDER MODE BANNER -->
+      <div class="builder-only builder-banner" role="region" aria-label="Builder Mode Status">
+        <span><strong>Builder Mode Active:</strong> Showing local listing costs &amp; internal margins.</span>
+        <button type="button" class="hide-btn" onclick="window.toggleClientMode()">Hide for Rob</button>
       </div>
 
-      <!-- 3. SECTION 1: SELECT PERFORMANCE TIER -->
-      <section class="sec-block" aria-labelledby="sec1Heading">
+      <!-- 4. SECTION 1: SELECT PERFORMANCE TIER -->
+      <section class="sec" aria-labelledby="hSec1">
         <div class="sec-head">
-          <h2 id="sec1Heading" class="sec-title">1. Select Performance Tier</h2>
-          <span id="tierSelectedBadge" class="pill-badge pill-sky">Tier 1 Selected</span>
-        </div>
-        <div id="tierCardsContainer" class="tier-grid"></div>
-      </section>
-
-      <!-- 4. SECTION 2: CHOOSE CASE FOOTPRINT -->
-      <section class="sec-block" aria-labelledby="sec2Heading">
-        <div class="sec-head">
-          <h2 id="sec2Heading" class="sec-title">2. Choose Case Footprint</h2>
-          <span id="caseCountBadge" class="pill-badge pill-slate">4 compatible cases</span>
-        </div>
-        <div id="caseCardsContainer" class="case-grid"></div>
-      </section>
-
-      <!-- 5. SECTION 3: LIVE 3-AXIS TO-SCALE BLUEPRINT -->
-      <section class="sec-block" aria-labelledby="sec3Heading">
-        <div class="sec-head">
-          <h2 id="sec3Heading" class="sec-title">3. Live 3-Axis To-Scale Blueprint</h2>
-          <span class="pill-badge pill-emerald">&#10003; OCULUS RIFT S PCVR READY</span>
+          <h2 id="hSec1" class="sec-title">1. Select Performance Tier</h2>
+          <span id="tierBadge" class="badge badge-sky">Tier 1 Selected</span>
         </div>
 
-        <div class="blueprint-card">
-          <div id="blueprintMetaBox" class="blueprint-meta"></div>
-
-          <div class="svg-stage">
-            <svg
-              id="blueprintSvg"
-              viewBox="0 0 600 230"
-              width="100%"
-              preserveAspectRatio="xMidYMid meet"
-              role="img"
-              aria-label="To-scale Front, Side Depth, and Top-Down Footprint blueprint alongside 10-inch iPad and 7.5-inch Banana"
-            ></svg>
+        <div class="grid-2">
+          <!-- Tier 1 Card -->
+          <div id="cardTier1" role="button" tabindex="0" class="tier-card selected-sky" onclick="window.selectTier('tier1')">
+            <div>
+              <span class="badge badge-sky">Tier 1 &bull; Best Value</span>
+              <div class="tier-name">Mid-Tier Compact AM4</div>
+              <div class="tier-price" style="color:#7dd3fc;">Client: $600 &ndash; $850</div>
+              <div class="tier-sub">Est. Retail Value: $998 &ndash; $1,248</div>
+              <div class="builder-only tier-sub" style="color:#fcd34d; font-weight:700; margin-top:2px;">Builder Cost: $390 &ndash; $480</div>
+            </div>
+            <div class="tier-spec-box">
+              Ryzen 5 5600 / RX 570 8GB or GTX 1660 Super / 16GB DDR4 / 1TB NVMe / ATX or Micro-ATX
+            </div>
           </div>
 
-          <div class="blueprint-legend">
-            <span>Scale Anchor: <strong style="color:#f8fafc;">10&quot; iPad</strong> (9.8&quot;&times;6.8&quot;) + <strong style="color:#fde047;">7.5&quot; Banana</strong></span>
-            <span>Uniform Scale: <strong style="color:#f8fafc;">3.4px = 1&quot;</strong></span>
+          <!-- Tier 2 Card -->
+          <div id="cardTier2" role="button" tabindex="0" class="tier-card" onclick="window.selectTier('tier2')">
+            <div>
+              <span class="badge badge-violet">Tier 2 &bull; SFF Pro</span>
+              <div class="tier-name">Smaller ITX AM5</div>
+              <div class="tier-price" style="color:#c4b5fd;">Client: $1,000 &ndash; $1,300</div>
+              <div class="tier-sub">Est. Retail Value: $1,515 &ndash; $1,790</div>
+              <div class="builder-only tier-sub" style="color:#fcd34d; font-weight:700; margin-top:2px;">Builder Cost: $720 &ndash; $860</div>
+            </div>
+            <div class="tier-spec-box">
+              Ryzen 5 7600 or 8400F / RTX 2070 Super 8GB / 32GB DDR5 / 1TB PCIe 4.0 NVMe / Mini-ITX
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 6. SECTION 4: COMPLETE BUILD SPEC & VALUE -->
-      <section class="sec-block" aria-labelledby="sec4Heading">
+      <!-- 5. SECTION 2: CHOOSE LOCAL CASE FOOTPRINT (PRE-RENDERED) -->
+      <section class="sec" aria-labelledby="hSec2">
         <div class="sec-head">
-          <h2 id="sec4Heading" class="sec-title">4. Complete Build Spec &amp; Value</h2>
-          <span id="s
+          <h2 id="hSec2" class="sec-title">2. Choose Local Case Footprint</h2>
+          <span id="caseCountBadge" class="badge badge-slate">5 local ATX / mATX cases</span>
+        </div>
+
+        <!-- Tier 1 Local Marketplace Cases (5 cases from screenshots) -->
+        <div id="tier1CasesGrid" class="grid-2">
+          <!-- 1. Phanteks XT Pro + Spartan 5 Cooler ($70) - DEFAULT -->
+          <div id="case-xtpro" role="button" tabindex="0" class="case-card selected-sky" onclick="window.selectCase('xtpro')">
+            <div>
+              <div class="case-row">
+                <span class="case-title">Phanteks XT Pro + Spartan 5 Cooler</span>
+                <span class="case-vol" style="color:#7dd3fc;">51.8L</span>
+              </div>
+              <div class="case-dims">9.05&quot;W &times; 19.68&quot;D &times; 17.7&quot;H &bull; 38% smaller</div>
+              <div class="case-note">Nearby &bull; 1 mi &bull; Never opened box + CPU cooler included</div>
+            </div>
+            <div class="case-foot">
+              <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $70</span>
+              <span>Retail: $105</span>
+              <span class="badge badge-emerald" style="font-size:9px; padding:2px 6px;">1 mi away</span>
+            </div>
+          </div>
+
+          <!-- 2. Lian Li V100 ATX Mid-Tower + P12 Pro ARGB Fans ($80) -->
+          <div id="case-v100" role="button" tabindex="0" class="case-card" onclick="window.selectCase('v100')">
+            <div>
+              <div class="case-row">
+                <span class="case-title">Lian Li V100 ATX + P12 Pro ARGB</span>
+                <span class="case-vol" style="color:#7dd3fc;">46.2L</span>
+              </div>
+              <div class="case-dims">9.27&quot;W &times; 17.32&quot;D &times; 17.56&quot;H &bull; 45% smaller</div>
+              <div class="case-note">Includes 5x P12 Pro ARGB fans + 10-port ARGB fan hub</div>
+            </div>
+            <div class="case-foot">
+              <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $80</span>
+              <span>Retail: $135</span>
+              <span class="badge badge-sky" style="font-size:9px; padding:2px 6px;">Full ATX/mATX</span>
+            </div>
+          </div>
+
+          <!-- 3. Rosewill ATX Mid-Tower ($50) -->
+          <div id="case-rosewill" role="button" tabindex="0" class="case-card" onclick="window.selectCase('rosewill')">
+            <div>
+              <div class="case-row">
+                <span class="case-title">Rosewill ATX Mid-Tower</span>
+                <span class="case-vol" style="color:#7dd3fc;">34.5L</span>
+              </div>
+              <div class="case-dims">7.67&quot;W &times; 15.5&quot;D &times; 17.7&quot;H &bull; 59% smaller</div>
+              <div class="case-note">Never used (case only) &bull; Slim 7.67&quot; width ATX/mATX</div>
+            </div>
+            <div class="case-foot">
+              <span class="builder-only" style="color:#fcd34d; font-weight:700;">Local: $50</span>
+              <span>Retail: $80</span>

@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rob &amp; Kyle — PC Build Configurator</title>
+  <style>
+    /* =====================================================================
+       BASE & INDUSTRIAL-MODERN DARK SLATE DESIGN TOKENS (100% OFFLINE READY)
+       ===================================================================== */
+    :root {
+      --bg-page: #0b1120;
+      --bg-shell: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #243247;
+      --bg-elevated: #162032;
+      --border-subtle: #334155;
+      --border-strong: #475569;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-mid: #38bdf8;
+      --accent-mid-bg: rgba(56, 189, 248, 0.12);
+      --accent-mid-border: rgba(56, 189, 248, 0.55);
+
+      --accent-itx: #a78bfa;
+      --accent-itx-bg: rgba(167, 139, 250, 0.14);
+      --accent-itx-border: rgba(167, 139, 250, 0.58);
+
+      --pill-inhand-bg: rgba(16, 185, 129, 0.16);
+      --pill-inhand-text: #6ee7b7;
+      --pill-inhand-border: rgba(16, 185, 129, 0.42);
+
+      --pill-pickup-bg: rgba(245, 158, 11, 0.16);
+      --pill-pickup-text: #fcd34d;
+      --pill-pickup-border: rgba(245, 158, 11, 0.45);
+
+      --pill-fb-bg: rgba(100, 116, 139, 0.22);
+      --pill-fb-text: #cbd5e1;
+      --pill-fb-border: rgba(148, 163, 184, 0.35);
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-shell);
+      border-left: 1px solid rgba(51, 65, 85, 0.55);
+      border-right: 1px solid rgba(51, 65, 85, 0.55);
+      padding-bottom: 168px;
+      position: relative;
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title-wrap {
+      min-width: 0;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    /* Segmented View Mode Toggle */
+    .mode-toggle {
+      display: inline-flex;
+      background: #0b1120;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn.active {
+      background: var(--text-primary);
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Main Content Sections */
+    .main-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-mid-bg);
+      color: var(--accent-mid);
+      border: 1px solid var(--accent-mid-border);
+    }
+
+    .section-tag.itx {
+      background: var(--accent-itx-bg);
+      color: var(--accent-itx);
+      border-color: var(--accent-itx-border);
+    }
+
+    /* Compact Centered Status Pills */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+
+    .status-inhand {
+      background: var(--pill-inhand-bg);
+      color: var(--pill-inhand-text);
+      border-color: var(--pill-inhand-border);
+    }
+
+    .status-pickup {
+      background: var(--pill-pickup-bg);
+      color: var(--pill-pickup-text);
+      border-color: var(--pill-pickup-border);
+    }
+
+    .status-fb {
+      background: var(--pill-fb-bg);
+      color: var(--pill-fb-text);
+      border-color: var(--pill-fb-border);
+    }
+
+    /* External Comps / Inspect Link Pill */
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-pill);
+      padding: 4px 9px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .link-pill:hover, .link-pill:active {
+      color: #ffffff;
+      border-color: var(--accent-mid);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    /* Tier Cards */
+    .tier-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+      display: block;
+    }
+
+    .card:active {
+      transform: scale(0.992);
+    }
+
+    .card.selected-mid {
+      border-color: var(--accent-mid);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.12) 0%, rgba(30, 41, 59, 0.96) 100%);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .card.selected-itx {
+      border-color: var(--accent-itx);
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.14) 0%, rgba(30, 41, 59, 0.96) 100%);
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.25);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tier-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .tier-range {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .tier-range.mid { color: var(--accent-mid); }
+    .tier-range.itx { color: var(--accent-itx); }
+
+    .spec-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spec-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spec-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .spec-meta {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .price-strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Add-On Toggle Cards */
+    .addon-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .addon-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .addon-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .addon-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .toggle-switch {
+      width: 42px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background: #334155;
+      padding: 3px;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .toggle-switch.on-mid { background: var(--accent-mid); }
+    .toggle-switch.on-itx { background: var(--accent-itx); }
+
+    .toggle-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .toggle-switch.on-mid .toggle-knob,
+    .toggle-switch.on-itx .toggle-knob {
+      transform: translateX(18px);
+    }
+
+    .included-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    /* Section 3: Selected Chassis Info Box + 3-Axis SVG Blueprint */
+    .visualizer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .chassis-info-box {
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .chassis-info-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chassis-info-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .chassis-info-dims {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .chassis-info-bottom {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chassis-info-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-mid);
+    }
+
+    .chassis-info-note.itx {
+      color: var(--accent-itx);
+    }
+
+    .svg-frame {
+      width: 100%;
+      background-color: #09101d;
+      background-image:
+        linear-gradient(rgba(51, 65, 85, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(51, 65, 85, 0.22) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+      overflow: hidden;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chassis-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-divider {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(51, 65, 85, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Sticky Bottom Summary Bar */
+    .sticky-footer-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .sticky-footer {
+      width: 100%;
+      max-width: 480px;
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+      padding: 10px 14px 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-bubble {
+      flex: 1 1 0;
+      min-width: 0;
+      background: #1e293b;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 7px 10px;
+    }
+
+    .summary-bubble.cost-mid {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .summary-bubble.cost-itx {
+      background: rgba(167, 139, 250, 0.14);
+      border-color: rgba(167, 139, 250, 0.48);
+    }
+
+    .bubble-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .bubble-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .bubble-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .bubble-sub.good { color: #34d399; }
+    .bubble-sub.warn { color: #fbbf24; }
+
+    .copy-btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 11px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.985);
+    }
+
+    .copy-btn.copied {
+      background: #10b981;
+      color: #042f2e;
+    }
+
+    /* Utility for hard-hiding elements in Client View */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #10b981;
+      color: #042f2e;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER & MODE TOGGLE -->
+    <header class="top-header">
+      <div class="header-title-wrap">
+        <h1 class="header-title">Rob &amp; Kyle PC Configurator</h1>
+        <div class="header-sub">To-Scale Chassis &amp; Build Spec</div>
+      </div>
+
+      <div class="mode-toggle" role="group" aria-label="View Mode">
+        <button type="button" id="btnBuilderMode" class="mode-btn active" onclick="setViewMode('builder')">
+          Builder Cost
+        </button>
+        <button type="button" id="btnClientMode" class="mode-btn" onclick="setViewMode('client')">
+          Client View
+        </button>
+      </div>
+    </header>
+
+    <main class="main-body">
+      <!-- SECTION 1: BUILD TIER / ENGINE PICKER -->
+      <section aria-labelledby="sec1Title">
+        <div class="section-head">
+          <h2 id="sec1Title" class="section-title">1. Build Tier &amp; Core Engine</h2>
+          <span id="tierTag" class="section-tag">Mid-Tier Compact</span>
+        </div>
+        <div id="tierContainer" class="tier-stack"></div>
+      </section>
+
+      <!-- SECTION 2: INCLUDED EXTRAS & ADD-ONS -->
+      <section aria-labelledby="sec2Title">
+        <div class="section-head">
+          <h2 id="sec2Title" class="section-title">2. Included Extras &amp; Add-Ons</h2>
+          <span style="font-size:11px; color:var(--text-muted); font-weight:600;">Tap to toggle</span>
+        </div>
+        <div id="addonsContainer" class="addon-stack"></div>
+      </section>
+
+      <!-- SECTION 3: LIVE TO-SCALE SIZE & CHASSIS -->
+      <section aria-labelledby="sec3Title">
+        <div class="section-head">
+          <h2 id="sec3Title" class="section-title">3. Live To-Scale Size &amp; Chassis</h2>
+          <span id="sizePctTag" class="section-tag">59% smaller</span>
+        </div>
+
+        <!-- Visualizer Wrapper: Selected Chassis Info Box ABOVE 3-Axis SVG -->
+        <div class="visualizer-card">
+          <div id="selectedChassisInfo" class="chassis-info-box"></div>
+          <div class="svg-frame">
+            <svg id="scaleSvg" viewBox="0 0 380 342" role="img" aria-label="3-axis to-scale comparison of Cole's PC, 10-inch iPad with banana, and selected chassis"></svg>
+          </div>
+        </div>
+
+        <!-- Filtered Chassis Picker Cards -->
+        <div id="chassisContainer" class="chassis-stack"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LIVE STICKY BOTTOM SUMMARY BAR -->
+  <footer class="sticky-footer-wrap">
+    <div class="sticky-footer">
+      <div class="summary-row">
+        <!-- Left Bubble: Volume -->
+        <div class="summary-bubble">
+          <div class="bubble-label">Volume</div>
+          <div id="stickyVolVal" class="bubble-val">34.1L</div>
+          <div id="stickyVolSub" class="bubble-sub">59% smaller</div>
+        </div>
+
+        <!-- Center Bubble: Our Cost (COMPLETELY HIDDEN IN CLIENT VIEW) -->
+        <div id="stickyCostBubble" class="summary-bubble cost-mid">
+          <div class="bubble-label">Our Cost</div>
+          <div id="stickyCostVal" class="bubble-val">$590</div>
+          <div id="stickyCostSub" class="bubble-sub good">$10 under $600 dep.</div>
+        </div>
+
+        <!-- Right Bubble: Retail + Ship -->
+        <div class="summary-bubble">
+          <div class="bubble-label">Retail + Ship</div>
+          <div id="stickyRetailVal" class="bubble-val">$998</div>
+          <div id="stickyRetailSub" class="bubble-sub">incl. ship &amp; VR est.</div>
+        </div>
+      </div>
+
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copySummary()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="copyBtnText">Copy Build Summary for Text</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to Clipboard!</div>
+
+  <script>
+    // =========================================================================
+    // HARDWARE & CHASSIS DATA (Verified Dimensions, Costs & Reference Links)
+    // =========================================================================
+    const SCALE_PX_PER_INCH = 3.3;
+    const DEPOSIT = 600;
+
+    const COLES_PC = {
+      name: "Cole's PC",
+      model: "Silent Base 802",
+      h: 21.8,
+      w: 11.1,
+      d: 21.2,
+      liters: 83.7
+    };
+
+    const IPAD_REF = {
+      h: 9.8,
+      w: 6.9
+    };
+
+    const TIERS = {
+      mid: {
+        id: 'mid',
+        name: 'Mid-Tier Compact (AM4)',
+        shortName: 'Mid-Tier Compact',
+        bracket: '$600–$850',
+        defaultChassis: 'cm-elite-301',
+        core: {
+          title: "Quentin's AM4 Bundle (Ryzen 5 3600 + mATX Board + RTX 2070 Super)",
+          status: 'PENDING PICKUP',
+          cost: 320,
+          retail: 545,
+          retailNote: 'incl. $15 ship',
+          link: 'https://www.ebay.com/sch/i.html?_nkw=Ryzen+5+3600+RTX+2070+Super',
+          linkLabel: 'Comps ↗'
+        },
+        essentials: {
+          title: '650W PSU + 16GB DDR4 + 500GB (or 2× 500GB) NVMe',
+          status: 'IN HAND',
+          cost: 220,
+          retail: 265
+        }
+      },
+      itx: {
+        id: 'itx',
+        name: 'Higher-Tier Smaller ITX (AM5)',
+        shortName: 'Higher-Tier ITX',
+        bracket: '$1,000–$1,300',
+        defaultChassis: 'tt-core-p1',
+        core: {
+          title: 'JGINYUE B650I Night Devil ITX + Ryzen 5 9600X + RTX 3070/4060 Ti Class',
+          status: 'IN HAND',
+          cost: 780,
+          retail: 1060,
+          retailNote: 'incl. ship',
+          link: null,
+          linkLabel: null
+        },
+        essentials: {
+          title: 'SFX/ATX Modular PSU + 32GB DDR5 + 1TB NVMe',
+          status: 'IN HAND',
+          cost: 240,
+          retail: 310
+        }
+      }
+    };
+
+    const CHASSIS_BY_TIER = {
+      mid: [
+        {
+          id: 'cm-elite-301',
+          name: 'Cooler Master Elite 301 Lite',
+          h: 16.9,
+          w: 8.0,
+          d: 15.4,
+          liters: 34.1,
+          status: 'FB MARKET UNCONTACTED',
+          cost: 50,
+          retail: 78,
+          retailBreak: '$60 + $18 ship',
+          note: 'Mesh front mATX • TG side • USB-C',
+          link: 'https://www.ebay.com/itm/127974778540'
+        },
+        {
+          id: 'rosewill-rwgc1',
+          name: 'Rosewill RWGC1',
+          h: 17.7,
+          w: 7.7,
+          d: 15.5,
+          liters: 34.5,
+          status: 'FB MARKET UNCONTACTED',
+          cost: 50,
+          retail: 82,
+          retailBreak: '$64 + $18 ship',
+          note: 'Compact mid-tower • Good airflow',
+          link: 'https://www.ebay.com/sch/i.html?_nkw=Rosewill+RWGC1+computer+case'
+        },
+        {
+          id: 'montech-matx',
+          name: 'Montech mATX Mesh',
+          h: 15.5,
+          w: 8.0,
+          d: 15.8,
+          liters: 35.0,
+          status: 'FB MARKET UNCONTACTED',
+          cost: 50,
+          retail: 85,
+          retailBreak: '$67 + $18 ship',
+          note: 'Shorter mATX height • High airflow',
+          link: 'https://www.ebay.com/sch/i.html?_nkw=Montech+mATX+mesh+case'
+        },
+        {
+          id: 'antec-flux-m',
+          name: 'Antec Flux M',
+          h: 14.4,
+          w: 9.7,
+          d: 18.1,
+          liters: 41.4,
+          status: 'FB MARKET UNCONTACTED',
+          cost: 65,
+          retail: 105,
+          retailBreak: '$87 + $18 ship',
+          note: 'Low-profile wide mATX • Strong cooling',
+          link: 'https://www.ebay.com/sch/i.html?_nkw=Antec+Flux+M+case'
+        }
+      ],
+      itx: [
+        {
+          id: 'tt-core-p1',
+          name: 'Thermaltake Core P1 TG',
+          h: 10.0,
+          w: 15.0,
+          d: 15.0,
+          liters: 36.9,
+          status: 'IN HAND',
+          cost: 0,
+          retail: 145,
+          retailBreak: '$125 + $20 ship',
+          note: 'Horizontal open-glass cube • Mini-ITX only • In Shop Stock',
+          link: 'https://www.ebay.com/p/2254357983'
+        },
+        {
+          id: 'hyte-revolt-3',
+          name: 'HYTE Revolt 3',
+          h: 16.1,
+          w: 7.0,
+          d: 9.9,
+          liters: 18.4,
+          status: 'FB MARKET UNCONTACTED',
+          cost: 110,
+          retail: 148,
+          retailBreak: '$130 + $18 ship',
+          note: 'Built-in carry handle • Ultra-compact vertical SFF',
+          link: 'https://www.ebay.com/itm/397844078068'
+        },
+        {
+          id: 'ssupd-meshlicious',
+          name: 'SSUPD Meshlicious',
+          h: 14.2,
+          w: 6.6,
+          d: 9.7,
+          liters: 14.7,
+          status: 'FB MARKET UNCONTACTED',
+          cost: 120,
+          retail: 160,
+          retailBreak: '$142 + $18 ship',
+          note: 'Smallest 14.7L full-mesh SFF tower',
+          link: 'https://www.ebay.com/shop/meshlicious?_nkw=meshlicious'
+        }
+      ]
+    };
+
+    const ADDONS = [
+      {
+        id: 'rift-s',
+        name: 'Oculus Rift S PCVR Headset',
+        includedDefault: true,
+        status: 'IN HAND',
+        cost: 0,
+        retail: 110,
+        retailLabel: '$80–$140 est. used ($110 avg)',
+        link: 'https://www.ebay.com/sch/i.html?_nkw=Oculus+Rift+S+complete',
+        linkLabel: 'Comps ↗',
+        midOnly: false
+      },
+      {
+        id: 'monitor-24',
+        name: '24" 1080p 144Hz–180Hz IPS Monitor',
+        includedDefault: false,
+        status: null,
+        cost: 110,
+        retail: 165,
+        retailLabel: '$165 Retail + Ship',
+        link: 'https://www.bestbuy.com/site/searchpage.jsp?st=24+inch+1080p+144hz+ips+gaming+monitor',
+        linkLabel: 'Best Buy ↗',
+        midOnly: false
+      },
+      {
+        id: 'kb-mouse',
+        name: 'Mechanical Keyboard & Gaming Mouse',
+        includedDefault: false,
+        status: null,
+        cost: 45,
+        retail: 85,
+        retailLabel: '$85 Retail + Ship',
+        link: null,
+        linkLabel: null,
+        midOnly: false
+      },
+      {
+        id: 'ram-32gb',
+        name: '32GB RAM Upgrade (AM4)',
+        includedDefault: false,
+        status: null,
+        cost: 45,
+        retail: 75,
+        retailLabel: '$75 Retail + Ship',
+        link: null,
+        linkLabel: null,
+        midOnly: true
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      isClientView: false,
+      selectedTier: 'mid',
+      selectedChassisId: 'cm-elite-301',
+      addons: {
+        'rift-s': true,
+        'monitor-24': false,
+        'kb-mouse': false,
+        'ram-32gb': false
+      }
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function getStatusPillHTML(status) {
+      if (!status) return '';
+      let cls = 'status-fb';
+      if (status === 'IN HAND') cls = 'status-inhand';
+      else if (status === 'PENDING PICKUP') cls = 'status-pickup';
+      return `<span class="status-pill ${cls}">${status}</span>`;
+    }
+
+    function getActiveTier() {
+      return TIERS[state.selectedTier];
+    }
+
+    function getActiveChassis() {
+      const list = CHASSIS_BY_TIER[state.selectedTier];
+      return list.find(c => c.id === state.selectedChassisId) || list[0];
+    }
+
+    function getTotals() {
+      const tier = getActiveTier();
+      const chassis = getActiveChassis();
+
+      let ourCost = tier.core.cost + tier.essentials.cost + chassis.cost;
+      let retailTotal = tier.core.retail + tier.essentials.retail + chassis.retail;
+
+      ADDONS.forEach(addon => {
+        if (addon.midOnly && state.selectedTier !== 'mid') return;
+        if (state.addons[addon.id]) {
+          ourCost += addon.cost;
+          retailTotal += addon.retail;
+        }
+      });
+
+      const smallerPct = Math.round((1 - chassis.liters / COLES_PC.liters) * 100);
+      const depositDiff = ourCost - DEPOSIT;
+
+      return { ourCost, retailTotal, smallerPct, depositDiff };
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderHeader() {
+      document.getElementById('btnBuilderMode').classList.toggle('active', !state.isClientView);
+      document.getElementById('btnClientMode').classList.toggle('active', state.isClientView);
+    }
+
+    function renderTiers() {
+      const container = document.getElementById('tierContainer');
+      const tierTag = document.getElementById('tierTag');
+      const activeTier = getActiveTier();
+
+      tierTag.textContent = activeTier.shortName;
+      tierTag.className = state.selectedTier === 'itx' ? 'section-tag itx' : 'section-tag';
+
+      container.innerHTML = ['mid', 'itx'].map(id => {
+        const t = TIERS[id];
+        const isSelected = state.selectedTier === id;
+        const selClass = isSelected ? (id === 'mid' ? 'selected-mid' : 'selected-itx') : '';
+
+        const coreCostHTML = state.isClientView
+          ? ''
+          : `<span>Our Cost: <strong class="price-strong">$${t.core.cost}</strong></span>`;
+        const essCostHTML = state.isClientView
+          ? ''
+          : `<span>Our Cost: <strong class="price-strong">$${t.essentials.cost}</strong></span>`;
+
+        const coreLinkHTML = t.core.link
+          ? `<a href="${t.core.link}" target="_blank" rel="noopener noreferrer" class="link-pill" onclick="event.stopPropagation()">${t.core.linkLabel}</a>`
+          : '';
+
+        return `
+          <div role="button" tabindex="0" class="card ${selClass}" onclick="selectTier('${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTier('${id}');}">
+            <div class="card-top">
+              <div>
+                <div class="tier-name">${t.name}</div>
+                <div class="tier-range ${id}">Bracket: ${t.bracket}</div>
+              </div>
+              ${isSelected ? `<span class="status-pill ${id === 'mid' ? 'status-fb' : 'status-inhand'}" style="border-color:${id === 'mid' ? 'var(--accent-mid)' : 'var(--accent-itx)'}; color:${id === 'mid' ? 'var(--accent-mid)' : 'var(--accent-itx)'}; background:transparent;">SELECTED</span>` : ''}
+            </div>
+
+            <div class="spec-list">
+              <div class="spec-item">
+                <div class="spec-row">
+                  <div class="spec-title">${t.core.title}</div>
+                  ${getStatusPillHTML(t.core.status)}
+                </div>
+                <div class="spec-meta">
+                  ${coreCostHTML}
+                  <span>Retail + Ship: <strong class="price-strong">$${t.core.retail}</strong> (${t.core.retailNote})</span>
+                  ${coreLinkHTML}
+                </div>
+              </div>
+
+              <div class="spec-item">
+                <div class="spec-row">
+                  <div class="spec-title">${t.essentials.title}</div>
+                  ${getStatusPillHTML(t.essentials.status)}
+                </div>
+                <div class="spec-meta">
+                  ${essCostHTML}
+                  <span>Retail + Ship: <strong class="price-strong">$${t.essentials.retail}</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAddons() {
+      const container = document.getElementById('addonsContainer');
+      const isItx = state.selectedTier === 'itx';
+
+      container.innerHTML = ADDONS.filter(a => !(a.midOnly && isItx)).map(addon => {
+        const isOn = !!state.addons[addon.id];
+        const selClass = isOn ? (isItx ? 'selected-itx' : 'selected-mid') : '';
+        const toggleClass = isOn ? (isItx ? 'on-itx' : 'on-mid') : '';
+
+        const costHTML = state.isClientView
+          ? ''
+          : `<span>Our Cost: <strong class="price-strong">${addon.cost === 0 ? '$0' : '+$' + addon.cost}</strong></span>`;
+
+        const linkHTML = addon.link
+          ? `<a href="${addon.link}" target="_blank" rel="noopener noreferrer" class="link-pill" onclick="event.stopPropagation()">${addon.linkLabel}</a>`
+          : '';
+
+        return `
+          <div role="button" tabindex="0" class="card ${selClass}" onclick="toggleAddon('${addon.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAddon('${addon.id}');}">
+            <div class="addon-header">
+              <div style="min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="addon-title">${addon.name}</span>
+                  ${addon.includedDefault && isOn ? '<span class="included-badge">INCLUDED</span>' : ''}
+                  ${getStatusPillHTML(addon.status)}
+                </div>
+              </div>
+              <div class="toggle-switch ${toggleClass}" aria-checked="${isOn}" role="switch">
+                <div class="toggle-knob"></div>
+              </div>
+            </div>
+            <div class="card-divider">
+              ${costHTML}
+              <span>${addon.retailLabel}</span>
+              ${linkHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderVisualizer() {
+      const chassis = getActiveChassis();
+      const totals = getTotals();
+      const isItx = state.selectedTier === 'itx';
+
+      // Update Section 3 volume pill
+      const pctTag = document.getElementById('sizePctTag');
+      pctTag.textContent = `${totals.smallerPct}% smaller than Cole's PC`;
+      pctTag.className = isItx ? 'section-tag itx' : 'section-tag';
+
+      // Update Selected Chassis Info Box ABOVE SVG
+      const infoBox = document.getElementById('selectedChassisInfo');
+      infoBox.innerHTML = `
+        <div class="chassis-info-top">
+          <div class="chassis-info-name">${chassis.name}</div>
+          ${getStatusPillHTML(chassis.status)}
+        </div>
+        <div class="chassis-info-dims">
+          ${chassis.h}&quot;H &times; ${chassis.w}&quot;W &times; ${chassis.d}&quot;D &bull; <strong>${chassis.liters}L</strong> (${totals.smallerPct}% smaller than Cole&rsquo;s PC)
+        </div>
+        <div class="chassis-info-bottom">
+          <span class="chassis-info-note ${isItx ? 'itx' : ''}">${chassis.note}</span>
+          <a href="${chassis.link}" target="_blank" rel="noopener noreferrer" class="link-pill">Inspect Look / Comps ↗</a>
+        </div>
+      `;
+
+      // Render 3-Axis Orthogonal SVG at uniform 3.3 px = 1 inch
+      const svg = document.getElementById('scaleSvg');
+      const s = SCALE_PX_PER_INCH;
+      const cx = 190; // Vertical dashed centerline
+      const gap = 8;
+
+      const accentStroke = isItx ? '#a78bfa' : '#38bdf8';
+      const accentFill = isItx ? 'rgba(167, 139, 250, 0.22)' : 'rgba(56, 189, 248, 0.22)';
+      const accentText = isItx ? '#ddd6fe' : '#bae6fd';
+
+      // iPad scaled dims
+      const ipadW = +(IPAD_REF.w * s).toFixed(1); // 22.8
+      const ipadH = +(IPAD_REF.h * s).toFixed(1); // 32.3
+      const ipadX = +(cx - ipadW / 2).toFixed(1);
+
+      // Cole's PC scaled dims
+      const coleW = +(COLES_PC.w * s).toFixed(1); // 36.6
+      const coleH = +(COLES_PC.h * s).toFixed(1); // 71.9
+      const coleD = +(COLES_PC.d * s).toFixed(1); // 70.0
+
+      // Selected Chassis scaled dims
+      const selW = +(chassis.w * s).toFixed(1);
+      const selH = +(chassis.h * s).toFixed(1);
+      const selD = +(chassis.d * s).toFixed(1);
+
+      // Row 1: FRONT ELEVATION (W x H), ground line y = 96
+      const frontGroundY = 96;
+      const frontColeX = +(ipadX - gap - coleW).toFixed(1);
+      const frontColeY = +(frontGroundY - coleH).toFixed(1);
+      const frontIpadY = +(frontGroundY - ipadH).toFixed(1);
+      const frontSelX = +(ipadX + ipadW + gap).toFixed(1);
+      const frontSelY = +(frontGroundY - selH).toFixed(1);
+
+      // Row 2: SIDE DEPTH ELEVATION (D x H), ground line y = 204
+      const sideGroundY = 204;
+      const sideColeX = +(cx - gap - coleD).toFixed(1);
+      const sideColeY = +(sideGroundY - coleH).toFixed(1);
+      const sideSelX = +(cx + gap).toFixed(1);
+      const sideSelY = +(sideGroundY - selH).toFixed(1);
+
+      // Row 3: TOP-DOWN FOOTPRINT (W x D), top aligned at y = 236
+      const topStartY = 236;
+      const topColeX = +(cx - gap - coleW).toFixed(1);
+      const topSelX = +(cx + gap).toFixed(1);
+
+      svg.innerHTML = `
+        <!-- Vertical Dashed Centerline -->
+        <line x1="${cx}" y1="14" x2="${cx}" y2="334" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3" />
+
+        <!-- ==================== 1. FRONT ELEVATION (W x H) ==================== -->
+        <text x="10" y="14" font-size="8.5" font-weight="800" letter-spacing="0.6" fill="#94a3b8">1. FRONT ELEVATION (W &times; H)</text>
+        <text x="370" y="14" text-anchor="end" font-size="8" font-weight="600" fill="#64748b">Scale: 3.3px = 1&quot;</text>
+        <line x1="10" y1="${frontGroundY}" x2="370" y2="${frontGroundY}" stroke="#475569" stroke-width="1.2" />
+
+        <!-- Cole's PC Front -->
+        <rect x="${frontColeX}" y="${frontColeY}" width="${coleW}" height="${coleH}" rx="2.5" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="1.6" />
+        <text x="${(frontColeX + coleW / 2).toFixed(1)}" y="${(frontColeY + coleH / 2 - 3).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#cbd5e1">COLE'S</text>
+        <text x="${(frontColeX + coleW / 2).toFixed(1)}" y="${(frontColeY + coleH / 2 + 7).toFixed(1)}" text-anchor="middle" font-size="7" font-weight="600" fill="#94a3b8">${COLES_PC.w}&quot;W</text>
+
+        <!-- Center Anchor: White 10" iPad + Yellow Banana -->
+        <rect x="${ipadX}" y="${frontIpadY}" width="${ipadW}" height="${ipadH}" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <rect x="${(ipadX + 2).toFixed(1)}" y="${(frontIpadY + 2.5).toFixed(1)}" width="${(ipadW - 4).toFixed(1)}" height="${(ipadH - 5).toFixed(1)}" rx="1" fill="#f1f5f9" />
+        <path d="M ${(cx - 5.5).toFixed(1)} ${(frontIpadY + 22.5).toFixed(1)} C ${(cx - 3.2).toFixed(1)} ${(frontIpadY + 25.0).toFixed(1)}, ${(cx + 3.6).toFixed(1)} ${(frontIpadY + 23.2).toFixed(1)}, ${(cx + 6.4).toFixed(1)} ${(frontIpadY + 16.5).toFixed(1)} C ${(cx + 7.4).toFixed(1)} ${(frontIpadY + 13.8).toFixed(1)}, ${(cx + 6.8).toFixed(1)} ${(frontIpadY + 11.2).toFixed(1)}, ${(cx + 5.8).toFixed(1)} ${(frontIpadY + 9.8).toFixed(1)} C ${(cx + 5.0).toFixed(1)} ${(frontIpadY + 11.2).toFixed(1)}, ${(cx + 4.7).toFixed(1)} ${(frontIpadY + 13.4).toFixed(1)}, ${(cx + 3.2).toFixed(1)} ${(frontIpadY + 16.0).toFixed(1)} C ${(cx + 1.1).toFixed(1)} ${(frontIpadY + 19.6).toFixed(1)}, ${(cx - 2.8).toFixed(1)} ${(frontIpadY + 21.0).toFixed(1)}, ${(cx - 5.5).toFixed(1)} ${(frontIpadY + 21.5).toFixed(1)} Z" fill="#facc15" stroke="#a16207" stroke-width="0.9" />
+        <circle cx="${(cx + 6.0).toFixed(1)}" cy="${(frontIpadY + 9.6).toFixed(1)}" r="0.8" fill="#78350f" />
+        <text x="${cx}" y="${(frontIpadY - 5).toFixed(1)}" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fde047">10&quot; iPad + Banana</text>
+
+        <!-- Selected Chassis Front -->
+        <rect x="${frontSelX}" y="${frontSelY}" width="${selW}" height="${selH}" rx="2.5" fill="${accentFill}" stroke="${accentStroke}" stroke-width="1.8" />
+        <text x="${(frontSelX + selW / 2).toFixed(1)}" y="${(frontSelY + selH / 2 - 2).toFixed(1)}" text-anchor="middle" font-size="7.2" font-weight="700" fill="${accentText}">${chassis.w}&quot;W</text>
+        <text x="${(frontSelX + selW / 2).toFixed(1)}" y="${(frontSelY + selH / 2 + 7).toFixed(1)}" text-anchor="middle" font-size="6.8" font-weight="600" fill="${accentText}">${chassis.h}&quot;H</text>
+
+        <!-- ==================== 2. SIDE DEPTH ELEVATION (D x H) ==================== -->
+        <text x="10" y="120" font-size="8.5" font-weight="800" letter-spacing="0.6" fill="#94a3b8">2. SIDE DEPTH ELEVATION (D &times; H)</text>
+        <line x1="10" y1="${sideGroundY}" x2="370" y2="${sideGroundY}" stroke="#475569" stroke-width="1.2" />
+
+        <!-- Cole's PC Side -->
+        <rect x="${sideColeX}" y="${sideColeY}" width="${coleD}" height="${coleH}" rx="2.5" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="1.6" />
+        <text x="${(sideColeX + coleD / 2).toFixed(1)}" y="${(sideColeY + coleH / 2 - 3).toFixed(1)}" text-anchor="middle" font-size="7.8" font-weight="700" fill="#cbd5e1">COLE'S SIDE</text>
+        <text x="${(sideColeX + coleD / 2).toFixed(1)}" y="${(sideColeY + coleH / 2 + 7).toFixed(1)}" text-anchor="middle" font-size="7" font-weight="600" fill="#94a3b8">${COLES_PC.d}&quot;D &times; ${COLES_PC.h}&quot;H</text>
+
+        <!-- Selected Chassis Side -->
+        <rect x="${sideSelX}" y="${sideSelY}" width="${selD}" height="${selH}" rx="2.5" fill="${accentFill}" stroke="${accentStroke}" stroke-width="1.8" />
+        <text x="${(sideSelX + selD / 2).toFixed(1)}" y="${(sideSelY + selH / 2 - 2).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="${accentText}">${chassis.liters}L</text>
+        <text x="${(sideSelX + selD / 2).toFixed(1)}" y="${(sideSelY + selH / 2 + 7).toFixed(1)}" text-anchor="middle" font-size="7" font-weight="600" fill="${accentText}">${chassis.d}&quot;D</text>
+
+        <!-- ==================== 3. TOP-DOWN FOOTPRINT (W x D) ==================== -->
+        <text x="10" y="226" font-size="8.5" font-weight="800" letter-spacing="0.6" fill="#94a3b8">3. TOP-DOWN FOOTPRINT (W &times; D)</text>
+
+        <!-- Cole's PC Top Plan -->
+        <rect x="${topColeX}" y="${topStartY}" width="${coleW}" height="${coleD}" rx="2.5" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="1.6" />
+        <text x="${(topColeX + coleW / 2).toFixed(1)}" y="${(topStartY + coleD / 2 - 2).toFixed(1)}" text-anchor="middle" font-size="7.2" font-weight="700" fill="#cbd5e1">COLE'S</text>
+        <text x="${(topColeX + coleW / 2).toFixed(1)}" y="${(topStartY + coleD / 2 + 7).toFixed(1)}" text-anchor="middle" font-size="6.8" font-weight="600" fill="#94a3b8">${COLES_PC.w}&times;${COLES_PC.d}&quot;</text>
+
+        <!-- Selected Chassis Top Plan -->
+        <rect x="${topSelX}" y="${topStartY}" width="${selW}" height="${selD}" rx="2.5" fill="${accentFill}" stroke="${accentStroke}" stroke-width="1.8" />
+        <text x="${(topSelX + selW / 2).toFixed(1)}" y="${(topStartY + selD + 11).toFixed(1)}" text-anchor="middle" font-size="7.2" font-weight="700" fill="${accentText}">${chassis.w}&times;${chassis.d}&quot;</text>
+      `;
+    }
+
+    function renderChassisList() {
+      const container = document.getElementById('chassisContainer');
+      const list = CHASSIS_BY_TIER[state.selectedTier];
+      const isItx = state.selectedTier === 'itx';
+
+      container.innerHTML = list.map(c => {
+        const isSelected = c.id === state.selectedChassisId;
+        const selClass = isSelected ? (isItx ? 'selected-itx' : 'selected-mid') : '';
+
+        const costText = c.cost === 0 ? '$0 (In Stock)' : `$${c.cost}`;
+        const costHTML = state.isClientView
+          ? ''
+          : `<span>Our Cost: <strong class="price-strong">${costText}</strong></span>`;
+
+        return `
+          <div role="button" tabindex="0" class="card ${selClass}" onclick="selectChassis('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectChassis('${c.id}');}">
+            <div class="card-top">
+              <div>
+                <span class="addon-title">${c.name}</span>
+                <span style="margin-left:6px; font-size:12px; font-weight:800; color:${isItx ? 'var(--accent-itx)' : 'var(--accent-mid)'};">${c.liters}L</span>
+              </div>
+              ${getStatusPillHTML(c.status)}
+            </div>
+            <div class="addon-sub">${c.h}&quot;H &times; ${c.w}&quot;W &times; ${c.d}&quot;D &bull; ${c.note}</div>
+            <div class="card-divider">
+              ${costHTML}
+              <span>Retail + Ship: <strong class="price-strong">$${c.retail}</strong> <span style="font-size:10px; color:var(--text-muted);">(${c.retailBreak})</span></span>
+              <a href="${c.link}" target="_blank" rel="noopener noreferrer" class="link-pill" onclick="event.stopPropagation()">Comps ↗</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStickyFooter() {
+      const chassis = getActiveChassis();
+      const totals = getTotals();
+      const isItx = state.selectedTier === 'itx';
+
+      // Left Bubble: Volume
+      document.getElementById('stickyVolVal').textContent = `${chassis.liters}L`;
+      document.getElementById('stickyVolSub').textContent = `${totals.smallerPct}% smaller`;
+
+      // Center Bubble: Our Cost — COMPLETELY HIDDEN IN CLIENT VIEW
+      const costBubble = document.getElementById('stickyCostBubble');
+      if (state.isClientView) {
+        costBubble.classList.add('hidden');
+      } else {
+        costBubble.classList.remove('hidden');
+        costBubble.className = `summary-bubble ${isItx ? 'cost-itx' : 'cost-mid'}`;
+        document.getElementById('stickyCostVal').textContent = `$${totals.ourCost.toLocaleString()}`;
+
+        const costSub = document.getElementById('stickyCostSub');
+        if (totals.depositDiff <= 0) {
+          costSub.className = 'bubble-sub good';
+          costSub.textContent = totals.depositDiff === 0
+            ? 'Exact $600 dep.'
+            : `$${Math.abs(totals.depositDiff)} under $600 dep.`;
+        } else {
+          costSub.className = 'bubble-sub warn';
+          costSub.textContent = `+$${totals.depositDiff.toLocaleString()} over $600 dep.`;
+        }
+      }
+
+      // Right Bubble: Retail + Ship
+      document.getElementById('stickyRetailVal').textContent = `$${totals.retailTotal.toLocaleString()}`;
+      document.getElementById('stickyRetailSub').textContent = state.addons['rift-s']
+        ? 'incl. ship & VR est.'
+        : 'incl. est. shipping';
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderTiers();
+      renderAddons();
+      renderVisualizer();
+      renderChassisList();
+      renderStickyFooter();
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+    function setViewMode(mode) {
+      state.isClientView = (mode === 'client');
+      renderAll();
+    }
+
+    function selectTier(tierId) {
+      if (state.selectedTier === tierId) return;
+      state.selectedTier = tierId;
+      state.selectedChassisId = TIERS[tierId].defaultChassis;
+      renderAll();
+    }
+
+    function selectChassis(chassisId) {
+      state.selectedChassisId = chassisId;
+      renderVisualizer();
+      renderChassisList();
+      renderStickyFooter();
+    }
+
+    function toggleAddon(addonId) {
+      state.addons[addonId] = !state.addons[addonId];
+      renderAddons();
+      renderStickyFooter();
+    }
+
+    function copySummary() {
+      const tier = getActiveTier();
+      const chassis = getActiveChassis();
+      const totals = getTotals();
+      const isItx = state.selectedTier === 'itx';
+
+      const activeAddons = ADDONS
+        .filter(a => !(a.midOnly && isItx) && state.addons[a.id])
+        .map(a => a.id === 'rift-s' ? `${a.name} ($80–$140 est. used)` : a.name);
+
+      const lines = [
+        `ROB & KYLE — PC BUILD SUMMARY`,
+        `• Tier: ${tier.name} (${tier.bracket})`,
+        `• Core: ${tier.core.title} [${tier.core.status}]`,
+        `• Essentials: ${tier.essentials.title}`,
+        `• Chassis: ${chassis.name} (${chassis.h}"H × ${chassis.w}"W × ${chassis.d}"D • ${chassis.liters}L — ${totals.smallerPct}% smaller than Cole's PC)`,
+        `• Extras / Add-Ons: ${activeAddons.length ? activeAddons.join(', ') : 'None'}`
+      ];
+
+      if (!state.isClientView) {
+        const depNote = totals.depositDiff <= 0
+          ? `$${Math.abs(totals.depositDiff)} under $600 deposit`
+          : `+$${totals.depositDiff.toLocaleString()} over $600 deposit`;
+        lines.push(`• Builder Cost: $${totals.ourCost.toLocaleString()} (${depNote})`);
+      }
+
+      lines.push(`• Est. Retail + Ship Value: $${totals.retailTotal.toLocaleString()}`);
+
+      const text = lines.join('\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {
+        // Fallback ignored if restricted
+      }
+
+      const btn = document.getElementById('copyBtn');
+      const btnText = document.getElementById('copyBtnText');
+      const toast = document.getElementById('toast');
+
+      btn.classList.add('copied');
+      btnText.textContent = 'Copied to Clipboard!';
+      toast.classList.add('show');
+
+      clearTimeout(window.__copyTimer);
+      window.__copyTimer = setTimeout(() => {
+        btn.classList.remove('copied');
+        btnText.textContent = 'Copy Build Summary for Text';
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    // Initialize immediately
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>

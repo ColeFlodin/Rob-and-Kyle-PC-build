@@ -140,6 +140,46 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     }
 
+    /* Sub-Header Navigation Banner to Comparative Cost Analysis */
+    .compare-nav-bar {
+      background: linear-gradient(90deg, rgba(251, 146, 60, 0.14) 0%, rgba(56, 189, 248, 0.12) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .compare-nav-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.25;
+    }
+
+    .compare-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fdba74;
+      background: rgba(251, 146, 60, 0.16);
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      border-radius: var(--radius-pill);
+      padding: 6px 11px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .compare-nav-btn:hover, .compare-nav-btn:active {
+      background: rgba(251, 146, 60, 0.28);
+      color: #ffffff;
+    }
+
     /* Main Content Sections */
     .main-body {
       padding: 16px;
@@ -656,6 +696,14 @@
         </button>
       </div>
     </header>
+
+    <!-- SUB-HEADER LINK TO BOX STORE COMPARISON -->
+    <div class="compare-nav-bar">
+      <span class="compare-nav-text">Shopping retail prebuilts? See how both tiers stack up:</span>
+      <a href="./box_store_vs_custom_comparison.html" class="compare-nav-btn">
+        Vs. $1,500 Box Store &rarr;
+      </a>
+    </div>
 
     <main class="main-body">
       <!-- SECTION 1: BUILD TIER / ENGINE PICKER -->

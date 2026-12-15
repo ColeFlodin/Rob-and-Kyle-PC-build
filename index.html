@@ -1,17 +1,45 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rob &amp; Kyle PC Build Configurator</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Strict portrait mobile viewport constraints & custom dark-slate styling */
+    /* =====================================================================
+       INDUSTRIAL-MODERN DARK SLATE TOKENS & STRICT MOBILE VIEWPORT
+       ===================================================================== */
+    :root {
+      --bg-page: #090e1a;
+      --bg-shell: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-alt: #162033;
+      --border-subtle: #334155;
+      --border-strong: #475569;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --sky: #38bdf8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --sky-border: rgba(56, 189, 248, 0.55);
+
+      --violet: #a78bfa;
+      --violet-bg: rgba(167, 139, 250, 0.15);
+      --violet-border: rgba(167, 139, 250, 0.55);
+
+      --emerald: #34d399;
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(16, 185, 129, 0.45);
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.45);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -19,9 +47,10 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      background-color: #0b1120;
-      color: #f8fafc;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -30,479 +59,740 @@
       display: none !important;
     }
 
-    /* Custom subtle blueprint grid background for SVG container */
-    .blueprint-grid {
-      background-color: #090e1a;
-      background-image:
-        linear-gradient(rgba(51, 65, 85, 0.25) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(51, 65, 85, 0.25) 1px, transparent 1px);
-      background-size: 16px 16px;
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-shell);
+      border-left: 1px solid rgba(51, 65, 85, 0.65);
+      border-right: 1px solid rgba(51, 65, 85, 0.65);
+      padding-bottom: 96px;
+      overflow-x: hidden;
     }
 
-    /* Smooth toggle pill animation */
+    /* 1. Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-info {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .client-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b1120;
+      border: 1px solid var(--border-strong);
+      border-radius: 9999px;
+      padding: 5px 9px 5px 11px;
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .client-toggle-btn:hover {
+      border-color: #64748b;
+    }
+
     .toggle-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 34px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #334155;
+      padding: 2px;
       transition: background-color 0.2s ease;
     }
+
     .toggle-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
+
     body.client-view .toggle-track {
-      background-color: #10b981;
+      background: #10b981;
     }
+
     body.client-view .toggle-dot {
-      transform: translateX(18px);
+      transform: translateX(16px);
+    }
+
+    /* 2. Sub-Header Navigation Bar */
+    .nav-bar {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.22) 0%, rgba(15, 23, 42, 0.95) 50%, rgba(146, 64, 14, 0.22) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 8px;
+      border-radius: 11px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      line-height: 1.25;
+    }
+
+    .nav-link:active {
+      transform: scale(0.985);
+    }
+
+    .nav-link.chart {
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+
+    .nav-link.chart:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .nav-link.compare {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+
+    .nav-link.compare:hover {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    /* Main Content Flow */
+    .main-content {
+      width: 100%;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Builder Mode Notice Banner */
+    .builder-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      color: #fde68a;
+    }
+
+    .hide-rob-btn {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hide-rob-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Section Headings */
+    .sec-block {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sec-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .pill-sky {
+      background: var(--sky-bg);
+      color: #7dd3fc;
+      border-color: var(--sky-border);
+    }
+
+    .pill-violet {
+      background: var(--violet-bg);
+      color: #c4b5fd;
+      border-color: var(--violet-border);
+    }
+
+    .pill-emerald {
+      background: var(--emerald-bg);
+      color: #6ee7b7;
+      border-color: var(--emerald-border);
+    }
+
+    .pill-amber {
+      background: var(--amber-bg);
+      color: #fcd34d;
+      border-color: var(--amber-border);
+    }
+
+    .pill-slate {
+      background: rgba(100, 116, 139, 0.2);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    /* 3. Tier Cards Grid */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 440px) {
+      .tier-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .tier-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .tier-card:active {
+      transform: scale(0.99);
+    }
+
+    .tier-card.active-sky {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.15) 0%, #1e293b 100%);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.18);
+    }
+
+    .tier-card.active-violet {
+      border-color: var(--violet);
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.16) 0%, #1e293b 100%);
+      box-shadow: 0 6px 20px rgba(109, 40, 217, 0.2);
+    }
+
+    .tier-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-top: 5px;
+    }
+
+    .tier-price {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .tier-retail {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tier-specs-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    .tier-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-tag {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+    }
+
+    /* 4. Case Footprint Grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 440px) {
+      .case-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .case-card:active {
+      transform: scale(0.99);
+    }
+
+    .case-card.active-sky {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.11);
+    }
+
+    .case-card.active-violet {
+      border-color: var(--violet);
+      background: rgba(167, 139, 250, 0.12);
+    }
+
+    .case-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .case-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .case-liters {
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .case-dims {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .case-note {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .case-foot {
+      margin-top: 2px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* 5. Live 3-Axis To-Scale Blueprint Card */
+    .blueprint-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .blueprint-meta {
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .blueprint-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background-color: #080d19;
+      background-image:
+        linear-gradient(rgba(51, 65, 85, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(51, 65, 85, 0.24) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .blueprint-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      padding: 0 2px;
+    }
+
+    /* 6. Complete Build Spec & Value Table */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.spec-table thead tr {
+      background: #0f172a;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    table.spec-table th,
+    table.spec-table td {
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    table.spec-table tbody tr {
+      border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+    }
+
+    table.spec-table tfoot tr {
+      background: #0f172a;
+      border-top: 1.5px solid var(--border-strong);
+      font-weight: 800;
+    }
+
+    .num-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* 7. Sticky Bottom Action Bar */
+    .sticky-bar-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .sticky-bar {
+      width: 100%;
+      max-width: 540px;
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.5);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-info {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .sticky-case {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-price {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #f8fafc;
+      color: #0f172a;
+      border: none;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 10px 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-btn.copied {
+      background: #34d399;
+      color: #022c22;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #34d399;
+      color: #022c22;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
   </style>
 </head>
-<body class="min-h-screen pb-24">
-  <!-- Main Mobile-First Container (Strict 100% max-width, centered on desktop) -->
-  <div class="w-full max-w-lg mx-auto min-h-screen bg-[#0f172a] border-x border-slate-800/80 shadow-2xl overflow-x-hidden">
+<body>
+  <div class="app-shell">
 
-    <!-- 1. STICKY TOP HEADER WITH CLIENT VIEW TOGGLE -->
-    <header class="sticky top-0 z-40 w-full bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-800 px-3.5 py-3">
-      <div class="flex items-center justify-between gap-2">
-        <div class="min-w-0 flex-1">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-50 leading-tight truncate">
-            Rob &amp; Kyle PC Build Configurator
-          </h1>
-          <p class="text-[11px] font-medium text-slate-400 truncate">
-            Custom Compact &amp; SFF Builds &bull; Oculus Rift S Ready
-          </p>
-        </div>
-
-        <!-- Client View Switch -->
-        <button
-          id="clientViewBtn"
-          type="button"
-          onclick="toggleClientView()"
-          aria-pressed="false"
-          class="flex items-center gap-2 bg-slate-900 border border-slate-700/90 hover:border-slate-600 rounded-full px-2.5 py-1.5 shrink-0 cursor-pointer transition"
-        >
-          <span id="viewModeLabel" class="text-[11px] font-bold text-slate-200 whitespace-nowrap">
-            Client View
-          </span>
-          <span class="toggle-track relative inline-flex items-center w-9 h-5 rounded-full bg-slate-700 p-0.5">
-            <span class="toggle-dot inline-block w-4 h-4 rounded-full bg-white shadow"></span>
-          </span>
-        </button>
+    <!-- 1. STICKY TOP HEADER -->
+    <header class="top-header">
+      <div class="header-info">
+        <h1 class="header-title">Rob &amp; Kyle PC Build Configurator</h1>
+        <div class="header-sub">Custom Compact &amp; SFF Builds &bull; Oculus Rift S Ready</div>
       </div>
+
+      <button
+        id="clientViewBtn"
+        type="button"
+        aria-pressed="false"
+        class="client-toggle-btn"
+        onclick="toggleClientView()"
+      >
+        <span id="clientToggleText">Client View</span>
+        <span class="toggle-track" aria-hidden="true">
+          <span class="toggle-dot"></span>
+        </span>
+      </button>
     </header>
 
-    <!-- 2. PROMINENT TOP NAVIGATION BANNER TO SIBLING PAGES -->
-    <nav aria-label="Comparison Guides" class="w-full bg-gradient-to-r from-sky-950/60 via-slate-900 to-amber-950/50 border-b border-slate-800 px-3 py-2.5">
-      <div class="grid grid-cols-2 gap-2 w-full">
-        <a
-          href="./chassis_size_chart.html"
-          class="flex items-center justify-center gap-1 text-center text-[11px] sm:text-xs font-extrabold text-sky-200 bg-sky-500/15 hover:bg-sky-500/25 active:scale-[0.99] border border-sky-400/40 rounded-xl py-2 px-2 transition"
-        >
-          <span>📐 All 11 Cases (3D Scale) &rarr;</span>
-        </a>
-        <a
-          href="./box_store_vs_custom_comparison.html"
-          class="flex items-center justify-center gap-1 text-center text-[11px] sm:text-xs font-extrabold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 active:scale-[0.99] border border-amber-400/40 rounded-xl py-2 px-2 transition"
-        >
-          <span>⚖️ Vs. $1,500 Box Store &rarr;</span>
-        </a>
-      </div>
+    <!-- 2. TOP NAVIGATION BAR -->
+    <nav class="nav-bar" aria-label="Comparison Guides">
+      <a href="./chassis_size_chart.html" class="nav-link chart">
+        All 11 Cases (3D Scale) &rarr;
+      </a>
+      <a href="./box_store_vs_custom_comparison.html" class="nav-link compare">
+        Vs. $1,500 Box Store &rarr;
+      </a>
     </nav>
 
-    <!-- MAIN SCROLLABLE BODY -->
-    <main class="w-full px-3.5 py-4 space-y-5">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-      <!-- BUILDER MODE NOTICE BANNER (Hidden automatically in Client View) -->
-      <div class="builder-only flex items-center justify-between gap-2 bg-amber-500/10 border border-amber-400/35 rounded-xl px-3 py-2 text-[11px] text-amber-200">
+      <!-- BUILDER MODE BANNER (Hidden automatically when Client View is active) -->
+      <div class="builder-only builder-banner" role="region" aria-label="Builder Mode Notice">
         <span><strong>Builder Mode Active:</strong> Showing internal costs &amp; inventory tags.</span>
-        <button type="button" onclick="toggleClientView()" class="underline font-bold text-amber-300 shrink-0">
+        <button type="button" class="hide-rob-btn" onclick="toggleClientView()">
           Hide for Rob
         </button>
       </div>
 
-      <!-- 3. TIER SELECTOR CARDS -->
-      <section aria-labelledby="tierSectionHeading" class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 id="tierSectionHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-            1. Select Performance Tier
-          </h2>
-          <span id="activeTierPill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/40">
-            Tier 1 Selected
-          </span>
+      <!-- 3. SECTION 1: SELECT PERFORMANCE TIER -->
+      <section class="sec-block" aria-labelledby="sec1Heading">
+        <div class="sec-head">
+          <h2 id="sec1Heading" class="sec-title">1. Select Performance Tier</h2>
+          <span id="tierSelectedBadge" class="pill-badge pill-sky">Tier 1 Selected</span>
         </div>
-
-        <div id="tierCardsContainer" class="space-y-3">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="tierCardsContainer" class="tier-grid"></div>
       </section>
 
-      <!-- 4. INTERACTIVE CHASSIS SELECTOR FOR ACTIVE TIER -->
-      <section aria-labelledby="chassisSectionHeading" class="space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <h2 id="chassisSectionHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-            2. Choose Case Footprint
-          </h2>
-          <span id="chassisCountHint" class="text-[11px] font-semibold text-slate-400">
-            4 compatible cases
-          </span>
+      <!-- 4. SECTION 2: CHOOSE CASE FOOTPRINT -->
+      <section class="sec-block" aria-labelledby="sec2Heading">
+        <div class="sec-head">
+          <h2 id="sec2Heading" class="sec-title">2. Choose Case Footprint</h2>
+          <span id="caseCountBadge" class="pill-badge pill-slate">4 compatible cases</span>
         </div>
-
-        <div id="chassisCardsContainer" class="grid grid-cols-1 gap-2.5">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="caseCardsContainer" class="case-grid"></div>
       </section>
 
-      <!-- 5. INTERACTIVE 3-AXIS TO-SCALE SVG VISUALIZER -->
-      <section aria-labelledby="visualizerHeading" class="space-y-2.5">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h2 id="visualizerHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-            3. Live 3-Axis To-Scale Blueprint
-          </h2>
-          <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
-            ✓ Oculus Rift S PCVR Ready
-          </span>
+      <!-- 5. SECTION 3: LIVE 3-AXIS TO-SCALE BLUEPRINT -->
+      <section class="sec-block" aria-labelledby="sec3Heading">
+        <div class="sec-head">
+          <h2 id="sec3Heading" class="sec-title">3. Live 3-Axis To-Scale Blueprint</h2>
+          <span class="pill-badge pill-emerald">&#10003; OCULUS RIFT S PCVR READY</span>
         </div>
 
-        <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl p-3 space-y-2.5 shadow-lg">
-          <!-- Selected Case Header & Volume Readout -->
-          <div id="visualizerMetaHeader" class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
-            <!-- Populated dynamically via JS -->
-          </div>
+        <div class="blueprint-card">
+          <div id="blueprintMetaBox" class="blueprint-meta"></div>
 
-          <!-- Uniform-Scale 3-Axis Orthogonal SVG -->
-          <div class="blueprint-grid border border-slate-700/80 rounded-xl p-1.5 overflow-hidden">
+          <div class="svg-stage">
             <svg
-              id="scaleBlueprintSvg"
-              class="w-full h-auto block"
-              viewBox="0 0 380 148"
+              id="blueprintSvg"
+              viewBox="0 0 600 230"
+              width="100%"
               preserveAspectRatio="xMidYMid meet"
               role="img"
-              aria-label="To-scale Front, Side Depth, and Top Footprint comparison alongside 10-inch iPad and 7.5-inch Banana"
+              aria-label="To-scale Front, Side Depth, and Top-Down Footprint blueprint alongside 10-inch iPad and 7.5-inch Banana"
             ></svg>
           </div>
 
-          <!-- Scale Legend Footer -->
-          <div class="flex items-center justify-between flex-wrap gap-1.5 text-[10px] text-slate-400 px-0.5">
-            <span>Anchor: <strong class="text-slate-200">10&quot; iPad</strong> (9.8&quot;&times;6.8&quot;) + <strong class="text-amber-300">7.5&quot; Banana</strong></span>
-            <span>Uniform Scale: <strong class="text-slate-200">3.4px = 1&quot;</strong></span>
+          <div class="blueprint-legend">
+            <span>Scale Anchor: <strong style="color:#f8fafc;">10&quot; iPad</strong> (9.8&quot;&times;6.8&quot;) + <strong style="color:#fde047;">7.5&quot; Banana</strong></span>
+            <span>Uniform Scale: <strong style="color:#f8fafc;">3.4px = 1&quot;</strong></span>
           </div>
         </div>
       </section>
 
-      <!-- 6. DYNAMIC COMPONENT & VALUE BREAKDOWN TABLE -->
-      <section aria-labelledby="breakdownHeading" class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 id="breakdownHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-            4. Complete Build Spec &amp; Value
-          </h2>
-          <span id="tableTierBadge" class="text-[11px] font-bold text-slate-300">
-            Mid-Tier Compact AM4
-          </span>
-        </div>
-
-        <div class="bg-[#1e293b] border border-slate-700/80 rounded-2xl overflow-hidden shadow-lg">
-          <div class="w-full overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-900/90 border-b border-slate-700/80 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  <th class="py-2.5 px-3">Component</th>
-                  <th class="py-2.5 px-2.5 builder-only text-right whitespace-nowrap">Builder Cost</th>
-                  <th class="py-2.5 px-3 text-right whitespace-nowrap">Est. Retail</th>
-                </tr>
-              </thead>
-              <tbody id="specTableBody" class="divide-y divide-slate-800 text-xs">
-                <!-- Populated dynamically via JS -->
-              </tbody>
-              <tfoot id="specTableFooter" class="bg-slate-900/95 border-t border-slate-700 text-xs font-extrabold">
-                <!-- Populated dynamically via JS -->
-              </tfoot>
-            </table>
-          </div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- STICKY BOTTOM ACTION BAR -->
-  <div class="fixed bottom-0 left-0 right-0 z-40 pointer-events-none flex justify-center">
-    <div class="w-full max-w-lg pointer-events-auto bg-[#0f172a]/95 backdrop-blur-md border-t border-slate-800 px-3.5 py-2.5 shadow-[0_-10px_25px_rgba(0,0,0,0.5)]">
-      <div class="flex items-center justify-between gap-2.5">
-        <div class="min-w-0">
-          <div id="footerSummaryTitle" class="text-[11px] font-bold text-slate-400 truncate">
-            Tier 1 &bull; Cooler Master Q300L (33.6L)
-          </div>
-          <div id="footerSummaryPrice" class="text-sm font-extrabold text-sky-300 truncate">
-            Client: $600 – $850 <span class="text-[11px] font-semibold text-slate-400">(Retail $998–$1,248)</span>
-          </div>
-        </div>
-
-        <button
-          id="copySummaryBtn"
-          type="button"
-          onclick="copyBuildSummary()"
-          class="shrink-0 inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-white active:scale-[0.98] text-slate-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow cursor-pointer transition"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span>Copy Build Spec Summary</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div
-    id="copyToast"
-    role="status"
-    aria-live="polite"
-    class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-emerald-400 text-emerald-950 font-extrabold text-xs px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"
-  >
-    ✓ Build Spec Summary Copied!
-  </div>
-
-  <script>
-    // =========================================================================
-    // DATA MODEL: TIERS, CHASSIS OPTIONS, DIMENSIONS & COMPONENT BREAKDOWNS
-    // =========================================================================
-    const REFERENCE_BENCHMARK_LITERS = 83.7; // Cole's be quiet! Silent Base 802
-
-    const IPAD_ANCHOR = {
-      w: 6.8,
-      h: 9.8,
-      d: 0.24
-    };
-
-    const BUILD_TIERS = {
-      tier1: {
-        id: 'tier1',
-        badge: 'Tier 1 • Best Value',
-        name: 'Mid-Tier Compact AM4',
-        clientPrice: '$600 – $850',
-        retailValue: '$998 – $1,248',
-        accent: 'sky',
-        summaryLine: 'AMD Ryzen 5 3600 (6C/12T), B450/B550 mATX, 16GB–32GB DDR4, RTX 2070 Super 8GB, 500GB–1TB NVMe SSD, 650W–750W Gold PSU',
-        badges: [
-          { label: 'RTX 2070 Super: IN HAND', tone: 'emerald' },
-          { label: "Quentin's AM4 Bundle: PENDING PICKUP", tone: 'amber' }
-        ],
-        defaultChassisId: 'cm-q300l',
-        chassisOptions: [
-          {
-            id: 'cm-q300l',
-            name: 'Cooler Master Q300L',
-            liters: 33.6,
-            w: 15.2,
-            h: 14.9,
-            d: 9.1,
-            status: 'FB MARKET UNCONTACTED',
-            statusTone: 'slate',
-            builderCost: 45,
-            retailEst: 75,
-            note: 'Magnetic dust filters • Flexible vertical/horizontal mATX layout'
-          },
-          {
-            id: 'lancool-205m',
-            name: 'Lian Li Lancool 205M Mesh',
-            liters: 36.8,
-            w: 8.3,
-            h: 15.8,
-            d: 17.1,
-            status: 'SOURCING OPTION',
-            statusTone: 'slate',
-            builderCost: 65,
-            retailEst: 95,
-            note: 'Full mesh front • Dual PWM fans • Tempered glass side panel'
-          },
-          {
-            id: 'versa-h18',
-            name: 'Thermaltake Versa H18',
-            liters: 32.8,
-            w: 8.1,
-            h: 15.4,
-            d: 15.0,
-            status: 'SOURCING OPTION',
-            statusTone: 'slate',
-            builderCost: 50,
-            retailEst: 78,
-            note: 'Compact micro-ATX mesh tower • Clean PSU shroud'
-          },
-          {
-            id: 'rosewill-fbmx2',
-            name: 'Rosewill FBM-X2',
-            liters: 27.4,
-            w: 7.3,
-            h: 14.4,
-            d: 15.9,
-            status: 'SOURCING OPTION',
-            statusTone: 'slate',
-            builderCost: 45,
-            retailEst: 70,
-            note: 'Ultra-trim 27.4L mini-tower • Easy desk & shelf fit'
-          }
-        ],
-        components: [
-          {
-            part: 'CPU & Motherboard',
-            spec: 'AMD Ryzen 5 3600 (6C/12T) + B450/B550 mATX',
-            status: 'PENDING PICKUP',
-            statusTone: 'amber',
-            builderCost: 140,
-            retailRange: '$245 – $285'
-          },
-          {
-            part: 'Graphics Card (GPU)',
-            spec: 'NVIDIA RTX 2070 Super 8GB (PCVR & 144Hz Ready)',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 180,
-            retailRange: '$260 – $310'
-          },
-          {
-            part: 'Memory (RAM)',
-            spec: '16GB–32GB DDR4 Dual-Channel High-Speed',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 45,
-            retailRange: '$68 – $98'
-          },
-          {
-            part: 'NVMe Storage',
-            spec: '500GB–1TB PCIe NVMe M.2 SSD (Clean Win 11)',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 55,
-            retailRange: '$75 – $110'
-          },
-          {
-            part: 'Power Supply',
-            spec: '650W–750W 80+ Gold Name-Brand PSU',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 75,
-            retailRange: '$105 – $130'
-          },
-          {
-            part: 'VR & Turnkey Prep',
-            spec: 'Oculus Rift S Tuning, Drivers, Fan Curves & Stress Test',
-            status: 'INCLUDED',
-            statusTone: 'emerald',
-            builderCost: 0,
-            retailRange: '$175 – $220'
-          }
-        ]
-      },
-
-      tier2: {
-        id: 'tier2',
-        badge: 'Tier 2 • SFF Pro',
-        name: 'Smaller ITX AM5',
-        clientPrice: '$1,000 – $1,300',
-        retailValue: '$1,515 – $1,790',
-        accent: 'violet',
-        summaryLine: 'AM5 Current-Gen Platform — AMD Ryzen 5 9600X (Zen 5), JGINYUE B650I Night Devil ITX, 32GB DDR5, RTX 2070 Super 8GB, 1TB Gen4 NVMe SSD, SFX/ATX Gold PSU',
-        badges: [
-          { label: 'Core ITX Hardware & TT Core P1: IN HAND', tone: 'emerald' }
-        ],
-        defaultChassisId: 'tt-core-p1',
-        chassisOptions: [
-          {
-            id: 'tt-core-p1',
-            name: 'Thermaltake Core P1 TG',
-            liters: 36.9,
-            w: 15.0,
-            h: 10.0,
-            d: 15.0,
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 0,
-            retailEst: 145,
-            note: 'Horizontal tabletop stance (15"W × 10"H × 15"D) • Open tempered glass showcase',
-            isHorizontal: true
-          },
-          {
-            id: 'cm-nr200p',
-            name: 'Cooler Master NR200P',
-            liters: 18.3,
-            w: 7.3,
-            h: 11.5,
-            d: 14.8,
-            status: 'SOURCING OPTION',
-            statusTone: 'slate',
-            builderCost: 95,
-            retailEst: 135,
-            note: '18.3L SFF benchmark • Vented steel & tempered glass panels included'
-          },
-          {
-            id: 'fractal-terra',
-            name: 'Fractal Terra (10.4L / 11.4L Class)',
-            liters: 10.4,
-            w: 6.0,
-            h: 8.6,
-            d: 13.5,
-            status: 'SOURCING OPTION',
-            statusTone: 'slate',
-            builderCost: 155,
-            retailEst: 195,
-            note: 'Anodized aluminum + walnut front • Ultra-sleek living-room / desk SFF'
-          },
-          {
-            id: 'ssupd-meshlicious',
-            name: 'SSUPD Meshlicious',
-            liters: 14.7,
-            w: 6.6,
-            h: 14.2,
-            d: 9.6,
-            status: 'SOURCING OPTION',
-            statusTone: 'slate',
-            builderCost: 115,
-            retailEst: 155,
-            note: '14.7L vertical full-mesh tower • Tiny 6.6" × 9.6" desk footprint'
-          }
-        ],
-        components: [
-          {
-            part: 'CPU (AM5 Zen 5)',
-            spec: 'AMD Ryzen 5 9600X (6C/12T • Current-Gen AM5)',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 225,
-            retailRange: '$285 – $315'
-          },
-          {
-            part: 'Mini-ITX Motherboard',
-            spec: 'JGINYUE B650I Night Devil ITX (AM5 • DDR5 • PCIe 4.0)',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 135,
-            retailRange: '$185 – $215'
-          },
-          {
-            part: 'Graphics Card (GPU)',
-            spec: 'NVIDIA RTX 2070 Super 8GB (PCVR & 144Hz Ready)',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 180,
-            retailRange: '$260 – $310'
-          },
-          {
-            part: 'Memory (DDR5)',
-            spec: '32GB DDR5 High-Speed Dual-Channel Kit',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 95,
-            retailRange: '$125 – $150'
-          },
-          {
-            part: 'NVMe Storage',
-            spec: '1TB PCIe Gen4 NVMe M.2 SSD (Clean Win 11)',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost: 75,
-            retailRange: '$105 – $130'
-          },
-          {
-            part: 'Power Supply',
-            spec: 'SFX / ATX 80+ Gold Modular Power Supply',
-            status: 'IN HAND',
-            statusTone: 'emerald',
-            builderCost
+      <!-- 6. SECTION 4: COMPLETE BUILD SPEC & VALUE -->
+      <section class="sec-block" aria-labelledby="sec4Heading">
+        <div class="sec-head">
+          <h2 id="sec4Heading" class="sec-title">4. Complete Build Spec &amp; Value</h2>
+          <span id="s
